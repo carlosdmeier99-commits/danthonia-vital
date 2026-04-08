@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danthonia Vital – Farm & Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:     #1A3C2F;
+      --terracotta:#C47A5E;
+      --cream:     #F8F4ED;
+      --charcoal:  #2C2C2C;
+      --sage:      #8A9A7F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: var(--charcoal); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: 'Arvo', serif; }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid #e5e0d8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 72px;
+    }
+    .site-header .logo img { height: 64px; width: auto; }
+    .site-nav { display: flex; gap: 32px; list-style: none; }
+    .site-nav a {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .site-nav a:hover { color: var(--terracotta); }
+    .site-nav a:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; border-radius: 2px; }
+    .nav-cta {
+      background: var(--green);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 3px;
+      transition: background 0.2s ease, transform 0.15s ease !important;
+    }
+    .nav-cta:hover { background: #2a5a47 !important; color: #fff !important; }
+    .nav-cta:active { transform: scale(0.97); }
+
+    /* ── HERO ── */
+    .hero-cinematic {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--green);
+      overflow: hidden;
+    }
+    .hero-grain {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.045; mix-blend-mode: overlay;
+    }
+    .hero-glow-1 {
+      position: absolute; top: -15%; left: 35%;
+      width: 800px; height: 800px; pointer-events: none;
+      background: radial-gradient(circle, rgba(138,154,127,0.22) 0%, transparent 60%);
+    }
+    .hero-glow-2 {
+      position: absolute; bottom: -5%; right: -5%;
+      width: 600px; height: 600px; pointer-events: none;
+      background: radial-gradient(circle, rgba(196,122,94,0.14) 0%, transparent 60%);
+    }
+    .hero-glow-3 {
+      position: absolute; bottom: 10%; left: 0%;
+      width: 500px; height: 500px; pointer-events: none;
+      background: radial-gradient(circle, rgba(26,60,47,0.8) 0%, transparent 70%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1100px; margin: 0 auto;
+      padding: 120px 64px 100px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--terracotta); margin-bottom: 28px;
+    }
+    .hero-cinematic h1 {
+      font-size: clamp(54px, 7.5vw, 100px);
+      font-weight: 700; letter-spacing: -0.04em; line-height: 0.93;
+      color: #fff;
+    }
+    .hero-cinematic h1 em {
+      font-style: italic; color: var(--sage);
+    }
+    .hero-sub {
+      margin-top: 30px; font-size: 16px; font-weight: 300;
+      line-height: 1.72; color: rgba(255,255,255,0.62); max-width: 490px;
+    }
+    .hero-ctas {
+      display: flex; gap: 16px; margin-top: 44px; flex-wrap: wrap;
+    }
+    .btn-hero-primary {
+      display: inline-block; background: var(--terracotta); color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+      padding: 15px 36px; border-radius: 3px;
+      box-shadow: 0 4px 24px rgba(196,122,94,0.45);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-hero-primary:hover { background: #b3694d; transform: translateY(-1px); box-shadow: 0 8px 30px rgba(196,122,94,0.55); }
+    .btn-hero-primary:active { transform: scale(0.97); }
+    .btn-hero-secondary {
+      display: inline-block; background: transparent;
+      color: rgba(255,255,255,0.78); font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+      padding: 15px 36px; border-radius: 3px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-hero-secondary:hover { border-color: rgba(255,255,255,0.55); color: #fff; }
+    .hero-scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 2;
+    }
+    .hero-scroll-hint span {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ── SCROLL CARD (ContainerScroll) ── */
+    .scroll-card-section {
+      background: var(--cream); padding: 80px 40px 120px; overflow: hidden;
+    }
+    .scroll-card-header {
+      text-align: center; max-width: 640px; margin: 0 auto 52px;
+      will-change: transform; transition: opacity 0.1s linear;
+    }
+    .scroll-card-eyebrow {
+      display: block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 14px;
+    }
+    .scroll-card-header h2 {
+      font-size: clamp(26px, 3.5vw, 42px); font-weight: 700;
+      letter-spacing: -0.025em; line-height: 1.1; color: var(--green);
+    }
+    .scroll-card-header p {
+      margin-top: 14px; font-size: 15px; line-height: 1.7; color: #777;
+    }
+    .scroll-card-wrap {
+      max-width: 1000px; margin: 0 auto;
+      border-radius: 20px; border: 4px solid #444;
+      background: #1a1a1a; padding: 8px;
+      box-shadow:
+        0 9px 20px rgba(0,0,0,0.3),
+        0 37px 37px rgba(0,0,0,0.22),
+        0 84px 50px rgba(0,0,0,0.12),
+        0 149px 60px rgba(0,0,0,0.04);
+      will-change: transform; transform-origin: top center;
+    }
+    .scroll-card-inner {
+      border-radius: 14px; overflow: hidden;
+      background: #111; position: relative;
+    }
+    .scroll-card-inner img {
+      width: 100%; display: block; height: 560px; object-fit: cover;
+    }
+    .scroll-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,60,47,0.7) 0%, transparent 55%);
+      display: flex; align-items: flex-end; padding: 40px;
+    }
+    .scroll-card-caption {
+      color: #fff;
+    }
+    .scroll-card-caption .caption-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--terracotta); display: block; margin-bottom: 8px;
+    }
+    .scroll-card-caption h3 {
+      font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .scroll-card-caption p {
+      margin-top: 8px; font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6;
+    }
+
+    /* ── OLD HERO (kept for reference to text positioning) ── */
+    .hero-text {
+      position: absolute;
+      bottom: 48px;
+      left: 48px;
+      color: #fff;
+    }
+    .hero-text h1 {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .hero-text p {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* ── INTRO ── */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      max-width: 1100px;
+      margin: 64px auto;
+      padding: 0 40px;
+      align-items: center;
+    }
+    .intro-text h2 {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+    .intro-text p {
+      margin-top: 20px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #555;
+      max-width: 460px;
+    }
+    .btn-primary {
+      display: inline-block;
+      margin-top: 28px;
+      background: var(--terracotta);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 13px 32px;
+      border-radius: 3px;
+      box-shadow: 0 4px 14px rgba(196, 122, 94, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { background: #b3694d; box-shadow: 0 6px 20px rgba(196,122,94,0.45); }
+    .btn-primary:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .intro-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      padding-left: 48px;
+    }
+    .intro-img-link {
+      display: block; position: relative; overflow: hidden;
+      border-radius: 4px; text-decoration: none;
+    }
+    .intro-img-link:first-child { grid-column: 1 / -1; }
+    .intro-images img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover; border-radius: 4px; display: block;
+      transition: transform 0.4s ease;
+    }
+    .intro-img-link:first-child img { aspect-ratio: 16/7; }
+    .intro-img-link:hover img { transform: scale(1.06); }
+    .intro-img-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 32px 20px 16px;
+      background: linear-gradient(to top, rgba(26,60,47,0.75), transparent);
+      color: #fff; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+    .intro-img-link::after {
+      content: '→';
+      position: absolute; bottom: 14px; right: 16px;
+      color: rgba(255,255,255,0.7); font-size: 14px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+    }
+    .intro-img-link:hover::after { opacity: 1; transform: translateX(4px); }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--terracotta);
+      margin: 0 auto 32px;
+    }
+
+    /* ── OPENING HOURS ── */
+    .opening-hours {
+      background: var(--green);
+      padding: 72px 40px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .opening-hours::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(138,154,127,0.15) 0%, transparent 70%);
+    }
+    .opening-hours-inner {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .opening-hours h2 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      grid-column: 1 / -1;
+      margin-bottom: 8px;
+    }
+    .hours-col h3 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 16px;
+      font-family: 'Inter', sans-serif;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 14px;
+    }
+    .hours-row .day { opacity: 0.75; }
+    .hours-row .time { font-weight: 500; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--cream);
+      padding: 72px 40px;
+      text-align: center;
+    }
+    .newsletter h2 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .newsletter p {
+      margin-top: 14px;
+      font-size: 15px;
+      color: #666;
+      line-height: 1.65;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .newsletter-form input {
+      padding: 13px 20px;
+      border: 1.5px solid #d0c9be;
+      border-radius: 3px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: var(--charcoal);
+      width: 280px;
+      transition: border-color 0.2s ease;
+      outline: none;
+    }
+    .newsletter-form input:focus { border-color: var(--green); }
+    .newsletter-form input::placeholder { color: #aaa; }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(26,60,47,0.25);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover { background: #2a5a47; }
+    .btn-secondary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* ── TESTIMONIALS ── */
+    @keyframes marquee-vertical-down {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-50%); }
+    }
+    @keyframes marquee-vertical-up {
+      from { transform: translateY(-50%); }
+      to   { transform: translateY(0); }
+    }
+
+    .testimonials-section {
+      padding: 80px 40px;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .testimonials-header h2 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .testimonials-header p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: #777;
+      line-height: 1.65;
+    }
+
+    /* 3-D perspective wrapper */
+    .tilt-stage {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      height: 400px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid #e5e0d8;
+      perspective: 300px;
+    }
+    .tilt-inner {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 16px;
+      height: 100%;
+      padding: 0 8px;
+      transform: translateX(-80px) translateY(0px) translateZ(-80px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg);
+      transform-style: preserve-3d;
+    }
+
+    /* Single scrolling column */
+    .marquee-col {
+      flex-shrink: 0;
+      width: 200px;
+      overflow: hidden;
+      height: 100%;
+    }
+    .marquee-track {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      will-change: transform;
+    }
+    .marquee-track.go-down  { animation: marquee-vertical-down  32s linear infinite; }
+    .marquee-track.go-up    { animation: marquee-vertical-up    32s linear infinite; }
+    .marquee-track.go-down2 { animation: marquee-vertical-down  38s linear infinite; }
+    .marquee-track.go-up2   { animation: marquee-vertical-up    38s linear infinite; }
+    .marquee-track:hover    { animation-play-state: paused; }
+
+    /* Testimonial card */
+    .t-card {
+      background: #fff;
+      border: 1px solid #e8e3db;
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(26,60,47,0.05), 0 4px 12px rgba(26,60,47,0.04);
+      width: 200px;
+      flex-shrink: 0;
+    }
+    .t-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .t-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--cream);
+    }
+    .t-name {
+      font-size: 12px; font-weight: 700;
+      color: var(--charcoal); line-height: 1.2;
+    }
+    .t-location {
+      font-size: 10px; color: #aaa; margin-top: 1px;
+    }
+    .t-body {
+      font-size: 12px; color: #555;
+      line-height: 1.6; font-style: italic;
+    }
+    .t-stars {
+      font-size: 10px; color: #DB9E27; margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* Gradient overlays */
+    .tilt-stage .grad-top {
+      position: absolute; inset-inline: 0; top: 0; height: 30%;
+      background: linear-gradient(to bottom, var(--cream), transparent);
+      pointer-events: none; z-index: 10;
+    }
+    .tilt-stage .grad-bottom {
+      position: absolute; inset-inline: 0; bottom: 0; height: 30%;
+      background: linear-gradient(to top, var(--cream), transparent);
+      pointer-events: none; z-index: 10;
+    }
+    .tilt-stage .grad-left {
+      position: absolute; inset-block: 0; left: 0; width: 20%;
+      background: linear-gradient(to right, var(--cream), transparent);
+      pointer-events: none; z-index: 10;
+    }
+    .tilt-stage .grad-right {
+      position: absolute; inset-block: 0; right: 0; width: 20%;
+      background: linear-gradient(to left, var(--cream), transparent);
+      pointer-events: none; z-index: 10;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.75);
+      padding: 72px 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 80%, rgba(26,60,47,0.4) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 20%, rgba(196,122,94,0.1) 0%, transparent 50%);
+    }
+    .footer-inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px 1fr 1fr 1fr;
+      gap: 48px;
+    }
+    .footer-logo img { height: 60px; width: auto; filter: brightness(0) invert(1); }
+    .footer-logo p {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.65;
+      opacity: 0.65;
+    }
+    .footer-col h4 {
+      font-family: 'Arvo', serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-col ul a:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; border-radius: 2px; }
+    .footer-col address {
+      font-style: normal;
+      font-size: 13px;
+      line-height: 1.8;
+      opacity: 0.7;
+    }
+    .footer-bottom {
+      position: relative;
+      max-width: 1100px;
+      margin: 48px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .intro { grid-template-columns: 1fr; gap: 40px; }
+      .intro-images { padding-left: 0; }
+      .opening-hours-inner { grid-template-columns: 1fr; gap: 32px; }
+      .opening-hours-inner h2 { grid-column: 1; }
+      .tilt-stage { height: 300px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .site-header { padding: 0 24px; }
+      .site-nav { gap: 20px; }
+    }
+    @media (max-width: 600px) {
+      .hero-cinematic { min-height: 85vh; }
+      .hero-content { padding: 100px 24px 80px; }
+      .site-nav { display: none; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .intro, .testimonials-section, .opening-hours, .newsletter { padding-left: 24px; padding-right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header class="site-header">
+    <div class="logo">
+      <a href="/"><img src="/brand_assets/dv-logo.jpg" alt="Danthonia Vital" /></a>
+    </div>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="/farm.html">Our Farm</a></li>
+        <li><a href="#">Farm Shop</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="/shop.html" class="nav-cta">Shop Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero-cinematic">
+    <div class="hero-grain"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-glow-3"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Danthonia Bruderhof · New South Wales, Australia</span>
+      <h1>Where Land<br /><em>Comes Back</em><br />to Life</h1>
+      <p class="hero-sub">2,300 hectares of regenerating farmland. Pasture-raised beef, raw honey, cold-pressed olive oil, and seasonal produce — grown with care for soil, water, and community.</p>
+      <div class="hero-ctas">
+        <a href="/shop.html" class="btn-hero-primary">Visit the Farm Shop</a>
+        <a href="/farm.html" class="btn-hero-secondary">Our Story →</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══ SCROLL CARD ══ -->
+  <section class="scroll-card-section" id="scrollContainer">
+    <div class="scroll-card-header" id="scrollHeader">
+      <span class="scroll-card-eyebrow">A Living Farm</span>
+      <h2>Regenerating the Land,<br />One Season at a Time</h2>
+      <p>From degraded pasture to thriving ecosystem — 22 years of patient, principled work with nature's own tools.</p>
+    </div>
+    <div class="scroll-card-wrap" id="scrollCard">
+      <div class="scroll-card-inner">
+        <img src="https://placehold.co/1000x560/1A3C2F/8A9A7F?text=Danthonia+Farm+Landscape" alt="Danthonia Vital farm landscape" />
+        <div class="scroll-card-overlay">
+          <div class="scroll-card-caption">
+            <span class="caption-tag">NSW Australia · Est. 1999</span>
+            <h3>2,300 ha · 100,000+ Trees · 150+ Bird Species</h3>
+            <p>A landscape in recovery. Come see it for yourself.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ INTRO ══ -->
+  <section class="intro">
+    <div class="intro-text">
+      <h2>A Vital<br />Farm</h2>
+      <p>
+        Danthonia Vital is a family-run farm dedicated to raising livestock naturally and growing crops with care for the land. We believe in honest farming — slow, seasonal, and rooted in respect for nature. Our products go from our fields straight to your table.
+      </p>
+      <p style="margin-top:14px; font-size:15px; line-height:1.75; color:#555;">
+        Visit our on-farm shop to discover fresh eggs, pasture-raised meats, seasonal vegetables, and handcrafted goods made right here on the property.
+      </p>
+      <a href="/shop.html" class="btn-primary">Visit the Farm Shop</a>
+    </div>
+    <div class="intro-images">
+      <a href="/farm.html" class="intro-img-link">
+        <img src="https://placehold.co/760x280/2a5a47/F8F4ED?text=Our+Farm" alt="Farm fields" />
+        <div class="intro-img-label">Our Farm</div>
+      </a>
+      <a href="/cattle.html" class="intro-img-link">
+        <img src="https://placehold.co/360x270/1A3C2F/8A9A7F?text=Our+Cattle" alt="Cattle on pasture" />
+        <div class="intro-img-label">Our Cattle</div>
+      </a>
+      <a href="/shop.html" class="intro-img-link">
+        <img src="https://placehold.co/360x270/C47A5E/fff?text=Farm+Shop" alt="Fresh produce" />
+        <div class="intro-img-label">Farm Shop</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ OPENING HOURS ══ -->
+  <section class="opening-hours">
+    <div class="opening-hours-inner">
+      <h2>Opening Hours</h2>
+
+      <div class="hours-col">
+        <h3>Farm Shop</h3>
+        <div class="hours-row"><span class="day">Monday</span><span class="time">Closed</span></div>
+        <div class="hours-row"><span class="day">Tuesday – Friday</span><span class="time">9:00 – 18:00</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">9:00 – 16:00</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">10:00 – 14:00</span></div>
+      </div>
+
+      <div class="hours-col">
+        <h3>Farm Tours</h3>
+        <div class="hours-row"><span class="day">Tuesday – Friday</span><span class="time">10:00 &amp; 14:00</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">10:00</span></div>
+        <div class="hours-row"><span class="day">Sunday &amp; Holidays</span><span class="time">By appointment</span></div>
+        <div style="margin-top:20px; font-size:13px; opacity:0.6; line-height:1.6;">
+          Group bookings and private tours available — contact us to arrange a visit.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NEWSLETTER ══ -->
+  <section class="newsletter">
+    <h2>Subscribe to the Newsletter</h2>
+    <p>Stay up to date with seasonal harvests, new arrivals in the shop, and stories from the farm. No spam — just honest news from the field.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Your e-mail address" aria-label="Email address" />
+      <button type="submit" class="btn-secondary">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- ══ TESTIMONIALS ══ -->
+  <section class="testimonials-section">
+    <div class="testimonials-header">
+      <h2>What Our Customers Say</h2>
+      <p>Real people. Real produce. Real flavour.</p>
+    </div>
+
+    <div class="tilt-stage" id="tiltStage">
+      <div class="tilt-inner" id="tiltInner">
+        <!-- columns injected by JS -->
+      </div>
+      <div class="grad-top"></div>
+      <div class="grad-bottom"></div>
+      <div class="grad-left"></div>
+      <div class="grad-right"></div>
+    </div>
+  </section>
+
+  <script>
+    const testimonials = [
+      { name: 'Sarah Mitchell',  loc: '🇦🇺 Melbourne', img: 'https://randomuser.me/api/portraits/women/32.jpg', body: 'The pasture-raised eggs changed our Sunday bakes completely. Deep orange yolks every single time.' },
+      { name: 'James Hartley',   loc: '🇦🇺 Sydney',    img: 'https://randomuser.me/api/portraits/men/51.jpg',   body: 'The eye fillet is the best I\'ve had outside a top restaurant. Worth every single cent.' },
+      { name: 'Emma Thornton',   loc: '🇦🇺 Brisbane',  img: 'https://randomuser.me/api/portraits/women/68.jpg', body: 'The seasonal veg box arrives so fresh. My kids actually eat their greens now — miracle!' },
+      { name: 'Michael Chen',    loc: '🇦🇺 Adelaide',  img: 'https://randomuser.me/api/portraits/men/22.jpg',   body: 'That raw wildflower honey is extraordinary. I\'ve been putting it in everything — even marinades.' },
+      { name: 'Olivia Russo',    loc: '🇦🇺 Perth',     img: 'https://randomuser.me/api/portraits/women/53.jpg', body: 'Farm-direct olive oil with that peppery freshness. You simply cannot get this off a shelf.' },
+      { name: 'Tom Wallace',     loc: '🇦🇺 Canberra',  img: 'https://randomuser.me/api/portraits/men/33.jpg',   body: 'The brisket we smoked on the weekend had everyone asking where we bought the meat. Incredible.' },
+      { name: 'Jessica Park',    loc: '🇦🇺 Melbourne', img: 'https://randomuser.me/api/portraits/women/45.jpg', body: 'We switched to Danthonia eggs and couldn\'t go back. The flavour difference is genuinely real.' },
+      { name: 'David Nguyen',    loc: '🇦🇺 Sydney',    img: 'https://randomuser.me/api/portraits/men/61.jpg',   body: 'Best mince for burgers I\'ve ever used. Freshly ground, great fat ratio, absolutely delicious.' },
+      { name: 'Natalie Brown',   loc: '🇦🇺 Gold Coast',img: 'https://randomuser.me/api/portraits/women/23.jpg', body: 'The wildflower honey is stunning — complex, beautiful colour. A truly proper farm product.' },
+      { name: 'Liam O\'Brien',   loc: '🇦🇺 Hobart',   img: 'https://randomuser.me/api/portraits/men/85.jpg',   body: 'Scotch fillet that actually tastes like beef should. Proper pasture flavour, not watered-down.' },
+      { name: 'Chloe Andersen',  loc: '🇦🇺 Darwin',   img: 'https://randomuser.me/api/portraits/women/12.jpg', body: 'Ordered the 1L olive oil tin and it\'s now a permanent fixture in our kitchen. Pure quality.' },
+      { name: 'Ryan Foster',     loc: '🇦🇺 Newcastle', img: 'https://randomuser.me/api/portraits/men/44.jpg',   body: 'Fast delivery, beautifully packed, and the T-bone was cooked and on the table same night.' },
+    ];
+
+    function makeCard(t) {
+      return `
+        <div class="t-card">
+          <div class="t-card-head">
+            <img class="t-avatar" src="${t.img}" alt="${t.name}" loading="lazy" />
+            <div>
+              <div class="t-name">${t.name}</div>
+              <div class="t-location">${t.loc}</div>
+            </div>
+          </div>
+          <div class="t-stars">★★★★★</div>
+          <div class="t-body">"${t.body}"</div>
+        </div>`;
+    }
+
+    function makeColumn(animClass) {
+      // Double the cards so the loop is seamless at 50%
+      const html = [...testimonials, ...testimonials].map(makeCard).join('');
+      const col  = document.createElement('div');
+      col.className = 'marquee-col';
+      col.innerHTML = `<div class="marquee-track ${animClass}">${html}</div>`;
+      return col;
+    }
+
+    const inner = document.getElementById('tiltInner');
+    inner.appendChild(makeColumn('go-down'));
+    inner.appendChild(makeColumn('go-up'));
+    inner.appendChild(makeColumn('go-down2'));
+    inner.appendChild(makeColumn('go-up2'));
+  </script>
+
+  <script>
+    // ── ContainerScroll vanilla JS port ──
+    (function() {
+      const container = document.getElementById('scrollContainer');
+      const card      = document.getElementById('scrollCard');
+      const header    = document.getElementById('scrollHeader');
+      if (!container || !card || !header) return;
+
+      function update() {
+        const rect = container.getBoundingClientRect();
+        const winH = window.innerHeight;
+        // 0 = element top at bottom of viewport, 1 = element top at viewport top
+        const raw = (winH - rect.top) / (winH + container.offsetHeight * 0.25);
+        const p   = Math.max(0, Math.min(1, raw));
+
+        const rotateX = 18 * (1 - p);
+        const scale   = 1 + 0.06 * (1 - p);
+        const ty      = -p * 56;
+        const opacity = 0.35 + 0.65 * p;
+
+        card.style.transform   = `perspective(1200px) rotateX(${rotateX}deg) scale(${scale})`;
+        header.style.transform = `translateY(${ty}px)`;
+        header.style.opacity   = opacity;
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+  </script>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="/brand_assets/dv-logo.jpg" alt="Danthonia Vital" />
+        <p>A family farm rooted in natural practices, honest produce, and a deep respect for the land.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Farm Shop</h4>
+        <ul>
+          <li><a href="#">Fresh Eggs</a></li>
+          <li><a href="#">Pasture-Raised Meat</a></li>
+          <li><a href="#">Seasonal Vegetables</a></li>
+          <li><a href="#">Dairy &amp; Cheese</a></li>
+          <li><a href="#">Handcrafted Goods</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/farm.html">Our Farm</a></li>
+          <li><a href="#">Farm Shop</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Farm Tours</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          Danthonia Vital<br />
+          Farmweg 12<br />
+          49685 Emstek, Germany<br /><br />
+          <a href="tel:+4944739001" style="color:rgba(255,255,255,0.65); text-decoration:none;">+49 4473 9001</a><br />
+          <a href="mailto:hello@danthoniavital.de" style="color:rgba(255,255,255,0.65); text-decoration:none;">hello@danthoniavital.de</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Danthonia Vital. All rights reserved.</span>
+      <span>Crafted with care on the farm.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

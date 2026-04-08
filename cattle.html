@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Cattle – Danthonia Vital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:      #1A3C2F;
+      --green-mid:  #2a5a47;
+      --terracotta: #C47A5E;
+      --terra-dark: #b3694d;
+      --cream:      #F8F4ED;
+      --charcoal:   #2C2C2C;
+      --sage:       #8A9A7F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: var(--charcoal); -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4 { font-family: 'Arvo', serif; }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff; border-bottom: 1px solid #e5e0d8;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 72px;
+    }
+    .logo img { height: 64px; width: auto; }
+    .site-nav { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .site-nav a {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--charcoal); text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .site-nav a:hover { color: var(--terracotta); }
+    .nav-cta {
+      background: var(--green); color: #fff !important;
+      padding: 8px 20px; border-radius: 3px;
+      transition: background 0.2s ease, transform 0.15s ease !important;
+    }
+    .nav-cta:hover { background: var(--green-mid) !important; }
+    .nav-cta:active { transform: scale(0.97); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      position: relative; min-height: 80vh;
+      display: flex; align-items: flex-end;
+      background: var(--charcoal); overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 40%, rgba(26,60,47,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(196,122,94,0.12) 0%, transparent 50%),
+        linear-gradient(160deg, #1a1a1a 0%, #2C2C2C 100%);
+    }
+    .page-hero-grain {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+    }
+    .page-hero-content {
+      position: relative; z-index: 2;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      padding: 0 64px 72px;
+    }
+    .breadcrumb { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; }
+    .breadcrumb a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .breadcrumb a:hover { color: rgba(255,255,255,0.8); }
+    .breadcrumb span { font-size: 12px; color: rgba(255,255,255,0.2); }
+    .hero-eyebrow {
+      display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--terracotta); margin-bottom: 20px;
+    }
+    .page-hero h1 {
+      font-size: clamp(40px, 6vw, 80px); font-weight: 700;
+      letter-spacing: -0.035em; line-height: 0.95; color: #fff;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--sage); }
+    .page-hero-sub {
+      margin-top: 24px; font-size: 16px; font-weight: 300;
+      line-height: 1.7; color: rgba(255,255,255,0.6); max-width: 520px;
+    }
+    .hero-breed-tags {
+      display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap;
+    }
+    .breed-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 16px; border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.7);
+    }
+    .breed-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); }
+
+    /* ── SECTION SCAFFOLDING ── */
+    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+    .eyebrow-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 14px; }
+    .section-title { font-size: clamp(26px, 3vw, 40px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--green); }
+    .divider { width: 48px; height: 3px; background: var(--terracotta); margin: 20px 0 28px; }
+    .body-text { font-size: 15px; line-height: 1.8; color: #555; }
+
+    /* ── PHILOSOPHY / INTRO ── */
+    .intro-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: start;
+    }
+    .pull-quote {
+      padding: 26px 30px; border-left: 3px solid var(--terracotta);
+      background: var(--cream); border-radius: 0 4px 4px 0; margin-top: 32px;
+    }
+    .pull-quote p {
+      font-family: 'Arvo', serif; font-style: italic;
+      font-size: 15px; line-height: 1.7; color: var(--green);
+    }
+    .pull-quote cite {
+      display: block; margin-top: 10px; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); font-style: normal;
+    }
+    .stat-cluster { display: flex; gap: 36px; margin-top: 40px; flex-wrap: wrap; }
+    .stat-item-sm strong {
+      display: block; font-family: 'Arvo', serif; font-size: 36px;
+      font-weight: 700; color: var(--green); letter-spacing: -0.03em; line-height: 1;
+    }
+    .stat-item-sm span {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #999; margin-top: 5px; display: block;
+    }
+    .intro-image {
+      position: relative;
+    }
+    .intro-image img {
+      width: 100%; border-radius: 4px; display: block;
+      box-shadow: 0 16px 48px rgba(26,60,47,0.16);
+    }
+    .intro-image-accent {
+      position: absolute; bottom: -24px; left: -24px;
+      width: 46%; border-radius: 4px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    /* ── BREED SECTION ── */
+    .breed-section { background: var(--cream); padding: 80px 40px; }
+    .breed-inner { max-width: 1100px; margin: 0 auto; }
+    .breed-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: #ddd8d0; margin-top: 48px;
+    }
+    .breed-card {
+      background: #fff; padding: 40px 36px; position: relative; overflow: hidden;
+    }
+    .breed-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 4px; background: var(--terracotta);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .breed-card:hover::before { transform: scaleX(1); }
+    .breed-number {
+      font-family: 'Arvo', serif; font-size: 56px; font-weight: 700;
+      color: var(--cream); line-height: 1; margin-bottom: 20px;
+      letter-spacing: -0.04em;
+    }
+    .breed-card h3 { font-size: 20px; font-weight: 700; color: var(--green); margin-bottom: 12px; }
+    .breed-card p { font-size: 14px; line-height: 1.75; color: #666; }
+    .breed-card .badge {
+      display: inline-block; margin-top: 20px;
+      padding: 5px 12px; border-radius: 40px;
+      background: var(--cream); color: var(--green);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid #e0dbd3;
+    }
+
+    /* ── SELECTION PHILOSOPHY ── */
+    .selection-section { padding: 80px 40px; }
+    .selection-inner { max-width: 1100px; margin: 0 auto; }
+    .selection-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start; margin-top: 48px;
+    }
+    .principle-list { margin-top: 8px; }
+    .principle {
+      display: flex; gap: 20px; padding: 22px 0;
+      border-bottom: 1px solid #f0ebe3;
+    }
+    .principle:last-child { border-bottom: none; }
+    .principle-num {
+      font-family: 'Arvo', serif; font-size: 32px; font-weight: 700;
+      color: var(--cream); line-height: 1; flex-shrink: 0;
+      width: 48px; text-align: center; margin-top: -4px;
+    }
+    .principle h4 { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+    .principle p { font-size: 13px; line-height: 1.7; color: #666; }
+
+    /* ── DARK PANEL: REGENERATIVE IMPACT ── */
+    .regen-section {
+      background: var(--green); padding: 80px 40px;
+      position: relative; overflow: hidden;
+    }
+    .regen-section::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(138,154,127,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(196,122,94,0.08) 0%, transparent 50%);
+    }
+    .regen-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+    .regen-section .eyebrow-label { color: var(--sage); }
+    .regen-section .section-title { color: #fff; }
+    .regen-section .divider { background: var(--terracotta); }
+    .regen-section .body-text { color: rgba(255,255,255,0.68); }
+    .regen-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: start; margin-top: 48px;
+    }
+    .impact-cards {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .impact-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 22px 20px;
+      transition: background 0.2s ease;
+    }
+    .impact-card:hover { background: rgba(255,255,255,0.09); }
+    .impact-card .impact-icon { font-size: 20px; margin-bottom: 12px; display: block; }
+    .impact-card h4 { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 7px; }
+    .impact-card p { font-size: 12px; line-height: 1.65; color: rgba(255,255,255,0.55); }
+    .regen-quote {
+      margin-top: 32px; padding: 28px 32px;
+      border-left: 3px solid var(--terracotta);
+      background: rgba(255,255,255,0.04); border-radius: 0 6px 6px 0;
+    }
+    .regen-quote p {
+      font-family: 'Arvo', serif; font-style: italic;
+      font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.88);
+    }
+    .regen-quote cite {
+      display: block; margin-top: 12px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--terracotta); font-style: normal;
+    }
+
+    /* ── MASHONA SPOTLIGHT ── */
+    .mashona-section { padding: 80px 40px; background: #fff; }
+    .mashona-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+    .mashona-image img {
+      width: 100%; border-radius: 4px; display: block;
+      box-shadow: 0 16px 56px rgba(26,60,47,0.14);
+    }
+    .mashona-trait-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 32px;
+    }
+    .mashona-trait {
+      padding: 18px; border-radius: 6px; background: var(--cream);
+      border-left: 3px solid var(--terracotta);
+    }
+    .mashona-trait h4 { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 5px; }
+    .mashona-trait p { font-size: 12px; line-height: 1.6; color: #777; }
+
+    /* ── STATS BAND ── */
+    .stats-band { background: var(--cream); padding: 64px 40px; border-top: 1px solid #e5e0d8; }
+    .stats-band-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 40px; text-align: center;
+    }
+    .stat-big strong {
+      font-family: 'Arvo', serif; font-size: 44px; font-weight: 700;
+      color: var(--green); letter-spacing: -0.04em; display: block; line-height: 1;
+    }
+    .stat-big em { font-size: 24px; color: var(--terracotta); font-style: normal; }
+    .stat-big p { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-top: 10px; line-height: 1.5; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.75);
+      padding: 72px 40px 40px; position: relative; overflow: hidden;
+    }
+    .site-footer::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 80%, rgba(26,60,47,0.4) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 20%, rgba(196,122,94,0.1) 0%, transparent 50%);
+    }
+    .footer-inner {
+      position: relative; max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 220px 1fr 1fr 1fr; gap: 48px;
+    }
+    .footer-logo img { height: 60px; width: auto; filter: brightness(0) invert(1); }
+    .footer-logo p { margin-top: 16px; font-size: 13px; line-height: 1.65; opacity: 0.65; }
+    .footer-col h4 {
+      font-family: 'Arvo', serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { font-size: 13px; color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-col address { font-style: normal; font-size: 13px; line-height: 1.8; opacity: 0.7; }
+    .footer-bottom {
+      position: relative; max-width: 1100px; margin: 48px auto 0;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; font-size: 12px; opacity: 0.5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .intro-grid, .selection-grid, .regen-grid, .mashona-inner { grid-template-columns: 1fr; gap: 40px; }
+      .breed-cards { grid-template-columns: 1fr; }
+      .impact-cards { grid-template-columns: 1fr; }
+      .stats-band-inner { grid-template-columns: repeat(2,1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .section-wrap { padding: 60px 24px; }
+      .page-hero-content { padding: 0 24px 56px; }
+    }
+    @media (max-width: 600px) {
+      .stats-band-inner { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .site-header { padding: 0 24px; }
+      .site-nav { gap: 16px; }
+      .mashona-trait-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header class="site-header">
+    <div class="logo">
+      <a href="/"><img src="/brand_assets/dv-logo.jpg" alt="Danthonia Vital" /></a>
+    </div>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="/farm.html">Our Farm</a></li>
+        <li><a href="/cattle.html" style="color:var(--green); border-bottom:2px solid var(--terracotta); padding-bottom:2px;">Our Cattle</a></li>
+        <li><a href="/shop.html">Farm Shop</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="/shop.html" class="nav-cta">Shop Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-grain"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/cattle.html" style="color:rgba(255,255,255,0.8)">Our Cattle</a>
+      </div>
+      <span class="hero-eyebrow">Genetics · Grazing · Regeneration</span>
+      <h1>Bred for<br /><em>the Land,</em><br />Not the Showring</h1>
+      <p class="page-hero-sub">Angus, Red Angus, and Mashona-cross cattle selected for efficiency, fertility, and environmental resilience — managed as a tool for landscape restoration.</p>
+      <div class="hero-breed-tags">
+        <span class="breed-tag"><span class="dot"></span>Angus</span>
+        <span class="breed-tag"><span class="dot"></span>Red Angus</span>
+        <span class="breed-tag"><span class="dot"></span>Mashona Cross</span>
+        <span class="breed-tag"><span class="dot"></span>Holistic Management</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ INTRO: THE HERD ══ -->
+  <div class="section-wrap">
+    <div class="intro-grid">
+      <div>
+        <span class="eyebrow-label">The Herd at Danthonia</span>
+        <h2 class="section-title">Animals That Fit<br />Their Environment</h2>
+        <div class="divider"></div>
+        <p class="body-text">
+          At Danthonia, the cattle are not just a commercial enterprise — they are the primary ecological tool that drives landscape recovery. Every decision about genetics, management, and nutrition begins with one question: does this help the animal thrive on this land, without artificial support?
+        </p>
+        <p class="body-text" style="margin-top:18px;">
+          This philosophy draws heavily from the work of Kit Pharo and Pharo Cattle Company, whose "Practical Beef Cattle Production" approach prioritises biological efficiency over conventional aesthetic standards. A cow that needs help at calving, that requires grain to maintain condition, or that fails to wean a vigorous calf annually has no place in the herd — regardless of her conformation score.
+        </p>
+        <p class="body-text" style="margin-top:18px;">
+          The result is a self-selecting herd of genuinely robust animals, adapted to the specific forage, climate, and terrain of Danthonia's 2,300 hectares in northern New South Wales.
+        </p>
+        <div class="pull-quote">
+          <p>"We're not breeding show cattle. We're breeding animals that can raise a calf on grass, in a drought, without us propping them up. That cow is worth ten blue-ribbon animals that can't survive without supplements."</p>
+          <cite>— Danthonia Farm, Grazing Philosophy</cite>
+        </div>
+        <div class="stat-cluster">
+          <div class="stat-item-sm">
+            <strong>3–5</strong>
+            <span>Target frame score</span>
+          </div>
+          <div class="stat-item-sm">
+            <strong>0</strong>
+            <span>Grain in development</span>
+          </div>
+          <div class="stat-item-sm">
+            <strong>100%</strong>
+            <span>Grass-raised replacements</span>
+          </div>
+        </div>
+      </div>
+      <div class="intro-image">
+        <img src="https://placehold.co/520x640/1A3C2F/8A9A7F?text=The+Danthonia+Herd" alt="Danthonia cattle herd on pasture" />
+        <img class="intro-image-accent" src="https://placehold.co/240x180/2a5a47/F8F4ED?text=Angus+Cross" alt="Angus cross cattle" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BREED SECTION ══ -->
+  <section class="breed-section">
+    <div class="breed-inner">
+      <span class="eyebrow-label">Genetic Selection</span>
+      <h2 class="section-title">The Breeds We Work With</h2>
+      <div class="divider"></div>
+      <p class="body-text" style="max-width:680px;">
+        Three genetic lines — each chosen for a specific reason. Together they produce composite animals that combine marbling quality with heat tolerance, structural soundness with reproductive efficiency.
+      </p>
+      <div class="breed-cards">
+
+        <div class="breed-card">
+          <div class="breed-number">01</div>
+          <h3>Angus</h3>
+          <p>
+            The backbone of the herd. Angus cattle are renowned for their marbling, early maturity, and easy-fleshing ability — they convert grass to beef efficiently at moderate frame sizes. We select from Australian Angus bloodlines with proven EBVs for calving ease, fertility, and moderate mature cow weight.
+          </p>
+          <p style="margin-top:12px; font-size:14px; line-height:1.75; color:#666;">
+            In the context of regenerative grazing, their compact frame and high fertility make them ideal. Less maintenance energy requirement per cow means more productive capacity across the whole herd — and higher kilograms of beef per hectare.
+          </p>
+          <span class="badge">Marbling · Efficiency · Early Maturity</span>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-number">02</div>
+          <h3>Red Angus</h3>
+          <p>
+            Functionally identical to Black Angus in production traits but carrying distinct genetic advantages in tropical and sub-tropical conditions. The red pigmentation provides greater UV tolerance, making Red Angus a sensible choice for northern NSW's intense summer radiation.
+          </p>
+          <p style="margin-top:12px; font-size:14px; line-height:1.75; color:#666;">
+            Red Angus cattle at Danthonia contribute quiet temperament, excellent udder quality, and outstanding maternal instinct — traits we prioritise as heavily as production indices. A calm cow that raises a vigorous calf with minimal intervention is the gold standard.
+          </p>
+          <span class="badge">UV Tolerance · Quiet Temperament · Maternal</span>
+        </div>
+
+        <div class="breed-card">
+          <div class="breed-number">03</div>
+          <h3>Mashona Cross</h3>
+          <p>
+            The Mashona is an indigenous African Sanga breed — one of the most heat-tolerant, tick-resistant, and drought-adapted cattle breeds on earth, refined over thousands of years in environments similar in challenge to inland Australia.
+          </p>
+          <p style="margin-top:12px; font-size:14px; line-height:1.75; color:#666;">
+            Introduced through Pharo Cattle's composite programme, Mashona genetics add tick resistance, high fertility under low-quality forage, exceptional fleshing ability during drought, and a robust immune system that reduces reliance on veterinary intervention. The result is a composite that maintains performance where Angus alone might struggle.
+          </p>
+          <span class="badge">Heat Tolerance · Tick Resistance · Drought Fleshing</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SELECTION PHILOSOPHY ══ -->
+  <section class="selection-section">
+    <div class="selection-inner">
+      <span class="eyebrow-label">Local Adaptation</span>
+      <h2 class="section-title">Survival of the Fittest —<br />By Design</h2>
+      <div class="divider"></div>
+      <p class="body-text" style="max-width:700px;">
+        A core tenet of the Danthonia and Pharo philosophy is that cattle must fit their environment — not the other way around. We do not engineer the environment to suit the animal. We let the environment select the animal.
+      </p>
+      <div class="selection-grid">
+        <div class="principle-list">
+
+          <div class="principle">
+            <div class="principle-num">01</div>
+            <div>
+              <h4>Zero-Input Development</h4>
+              <p>Replacement heifers and bulls are raised 100% on grass — no grain, no hay, no silage supplementation. Animals that cannot maintain condition and growth on pasture alone are culled. Only the most naturally efficient and adapted animals remain in the breeding pool.</p>
+            </div>
+          </div>
+
+          <div class="principle">
+            <div class="principle-num">02</div>
+            <div>
+              <h4>Strict Calving Ease Selection</h4>
+              <p>Any cow requiring assistance during calving is culled — no exceptions. Calving ease is one of the single most economically significant traits on a grass-based operation. Unassisted calving means less labour, less stress on the calf, and faster return to cycling.</p>
+            </div>
+          </div>
+
+          <div class="principle">
+            <div class="principle-num">03</div>
+            <div>
+              <h4>Annual Calf or Cull</h4>
+              <p>Every breeding female is expected to wean a high-quality calf every year. Cows that fail to do so — for any reason — leave the herd. This creates continuous, relentless selection pressure toward high fertility and strong maternal performance.</p>
+            </div>
+          </div>
+
+          <div class="principle">
+            <div class="principle-num">04</div>
+            <div>
+              <h4>No Parasite Treatment for Breeding Females</h4>
+              <p>Breeding females are not treated for internal parasites. This forces the development of natural, inherited immunity across generations. Animals that cannot develop adequate resistance are removed. Over time, the herd becomes genuinely resistant rather than chemically dependent.</p>
+            </div>
+          </div>
+
+          <div class="principle">
+            <div class="principle-num">05</div>
+            <div>
+              <h4>Real-World Conditions</h4>
+              <p>Cattle are run in conditions that are deliberately tougher than commercial norms during periods of drought and climatic stress. An animal that maintains fertility and body condition under real pressure is a fundamentally different genetic product than one maintained on supplemented rations.</p>
+            </div>
+          </div>
+
+        </div>
+        <div>
+          <img src="https://placehold.co/480x560/2a5a47/F8F4ED?text=Selection+at+Work" alt="Cattle selection" style="width:100%; border-radius:4px; box-shadow:0 16px 48px rgba(26,60,47,0.16);" />
+          <div class="pull-quote" style="margin-top:28px;">
+            <p>"We want cows that fit their environment perfectly — cows that will raise a calf on their own, breed back quickly, and never require us to prop them up with expensive inputs. That is the entire selection brief."</p>
+            <cite>— Pharo Cattle Philosophy, applied at Danthonia</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MASHONA SPOTLIGHT ══ -->
+  <section class="mashona-section">
+    <div class="mashona-inner">
+      <div class="mashona-image">
+        <img src="https://placehold.co/520x580/C47A5E/fff?text=Mashona+Cross+Cattle" alt="Mashona cross cattle" />
+      </div>
+      <div>
+        <span class="eyebrow-label">The Mashona Influence</span>
+        <h2 class="section-title">An Ancient Breed<br />for Modern Challenges</h2>
+        <div class="divider"></div>
+        <p class="body-text">
+          The Mashona cattle of Zimbabwe have been shaped by thousands of years of natural selection in one of the world's most demanding environments — intense heat, periodic drought, heavy parasite loads, and nutritionally marginal forage. They survived because they are genuinely exceptional.
+        </p>
+        <p class="body-text" style="margin-top:18px;">
+          By crossing Mashona genetics into our Angus base, we create composite animals that inherit the best of both: the marbling quality and fleshing ability of Angus, combined with the heat tolerance, tick resistance, and drought fertility of the Mashona. This is not a breed trend — it is a deliberate strategy to produce cattle adapted to northern NSW's increasingly variable climate.
+        </p>
+        <div class="mashona-trait-grid">
+          <div class="mashona-trait">
+            <h4>Heat Tolerance</h4>
+            <p>Maintain fertility and body condition during summer heat stress events that impact temperate breeds significantly.</p>
+          </div>
+          <div class="mashona-trait">
+            <h4>Tick Resistance</h4>
+            <p>Inherited, natural resistance to tick burden reduces chemical treatment requirements and associated resistance development.</p>
+          </div>
+          <div class="mashona-trait">
+            <h4>Drought Fleshing</h4>
+            <p>Maintain adequate body condition and reproductive cycling on low-quality forage during dry periods when feed supply is limited.</p>
+          </div>
+          <div class="mashona-trait">
+            <h4>Robust Immunity</h4>
+            <p>A strong innate immune system developed over millennia reduces susceptibility to common bovine diseases and eye conditions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ REGENERATIVE IMPACT ══ -->
+  <section class="regen-section">
+    <div class="regen-inner">
+      <span class="eyebrow-label">Livestock as a Landscape Tool</span>
+      <h2 class="section-title">The Cattle Are the<br />Regeneration Engine</h2>
+      <div class="divider"></div>
+      <div class="regen-grid">
+        <div>
+          <p class="body-text">
+            At Danthonia, livestock management is inseparable from landscape management. The cattle are not simply a product — they are the primary driver of soil building, water retention, and biodiversity recovery across the property.
+          </p>
+          <p class="body-text" style="margin-top:18px;">
+            Grounded in Allan Savory's Holistic Management framework, our grazing system moves cattle frequently through smaller paddocks in high-density, short-duration grazes. This mimics the natural behaviour of large herbivore herds under predator pressure — dense, disturbing, then gone for a long rest period.
+          </p>
+          <p class="body-text" style="margin-top:18px;">
+            The impact is profound. Hoof action breaks soil capping and presses plant litter into the ground. Dung inoculates the soil with biology. Urine adds nitrogen. Grazing stimulates tillering. Then the paddock rests — for weeks or months — allowing full recovery before the next graze. Over time, the result is deeper roots, higher soil organic matter, greater water infiltration, and a measurable increase in plant species diversity.
+          </p>
+          <div class="regen-quote">
+            <p>"The cattle are our most powerful tool for ecological transformation. Managed well, they restore the land. Managed poorly, they destroy it. The difference is in the management — not the animal."</p>
+            <cite>— Johannes Meier, Farm Manager, Danthonia</cite>
+          </div>
+        </div>
+        <div>
+          <div class="impact-cards">
+            <div class="impact-card">
+              <span class="impact-icon">🐄</span>
+              <h4>High-Density Grazing</h4>
+              <p>Small paddocks, large mob sizes, short grazing periods. Non-selective grazing and even manure distribution accelerate pasture recovery and diversity.</p>
+            </div>
+            <div class="impact-card">
+              <span class="impact-icon">🌱</span>
+              <h4>Long Rest Periods</h4>
+              <p>Paddocks rest for weeks to months between grazes. Full root recovery builds soil carbon and water-holding capacity faster than any other intervention.</p>
+            </div>
+            <div class="impact-card">
+              <span class="impact-icon">💧</span>
+              <h4>Soil Water Retention</h4>
+              <p>Increased soil organic matter from root exudates and hoof-punched litter dramatically improves infiltration. More water stays in the landscape, less runs off.</p>
+            </div>
+            <div class="impact-card">
+              <span class="impact-icon">🌿</span>
+              <h4>Carbon Sequestration</h4>
+              <p>Healthy, well-managed pastures act as genuine carbon sinks. Diverse, deep-rooted plant communities pump carbon underground through their root systems year-round.</p>
+            </div>
+            <div class="impact-card">
+              <span class="impact-icon">🦋</span>
+              <h4>Biodiversity Uplift</h4>
+              <p>Species-rich pastures support insects, birds, and reptiles. Our grazing management has been a primary driver of the increase from 100 to 150+ bird species recorded on the property.</p>
+            </div>
+            <div class="impact-card">
+              <span class="impact-icon">🌾</span>
+              <h4>Plant Diversity</h4>
+              <p>Adaptive grazing prevents any single species from dominating. Diverse swards with grasses, forbs, legumes, and herbs build more stable and productive soil food webs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ STATS BAND ══ -->
+  <section class="stats-band">
+    <div class="stats-band-inner">
+      <div class="stat-big">
+        <strong>3–5</strong>
+        <p>Frame score target — moderate, efficient, grass-adapted</p>
+      </div>
+      <div class="stat-big">
+        <strong>0<em>g</em></strong>
+        <p>Grain fed to replacement heifers or bulls during development</p>
+      </div>
+      <div class="stat-big">
+        <strong>150<em>+</em></strong>
+        <p>Bird species recorded — grazing management is a key driver</p>
+      </div>
+      <div class="stat-big">
+        <strong>22<em>yr</em></strong>
+        <p>Of continuous genetic and grazing refinement on this landscape</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="/brand_assets/dv-logo.jpg" alt="Danthonia Vital" />
+        <p>A farm rooted in natural practices, honest produce, and a deep respect for the land.</p>
+      </div>
+      <div class="footer-col">
+        <h4>About the Farm</h4>
+        <ul>
+          <li><a href="/farm.html">Our Farm</a></li>
+          <li><a href="/cattle.html">Our Cattle</a></li>
+          <li><a href="#">Our Philosophy</a></li>
+          <li><a href="#">News</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Farm Shop</h4>
+        <ul>
+          <li><a href="/shop.html">Beef &amp; Cuts</a></li>
+          <li><a href="/shop.html">Raw Farm Honey</a></li>
+          <li><a href="/shop.html">Virgin Olive Oil</a></li>
+          <li><a href="/shop.html">Pasture-Raised Eggs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          Danthonia Vital<br />
+          New South Wales, Australia<br /><br />
+          <a href="mailto:hello@danthoniavital.com.au" style="color:rgba(255,255,255,0.65);text-decoration:none;">hello@danthoniavital.com.au</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Danthonia Vital. All rights reserved.</span>
+      <span>Stewards of this land since 1999.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

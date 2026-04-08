@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Shop – Danthonia Vital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:      #1A3C2F;
+      --green-mid:  #2a5a47;
+      --terracotta: #C47A5E;
+      --terra-dark: #b3694d;
+      --cream:      #F8F4ED;
+      --charcoal:   #2C2C2C;
+      --sage:       #8A9A7F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #f5f1eb; color: var(--charcoal); -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4 { font-family: 'Arvo', serif; }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #e5e0d8;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 72px;
+    }
+    .logo img { height: 48px; width: auto; }
+    .site-nav { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .site-nav a {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--charcoal); text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .site-nav a:hover { color: var(--terracotta); }
+    .nav-cta {
+      background: var(--green); color: #fff !important;
+      padding: 8px 20px; border-radius: 3px;
+      transition: background 0.2s ease, transform 0.15s ease !important;
+    }
+    .nav-cta:hover { background: var(--green-mid) !important; }
+    .nav-cta:active { transform: scale(0.97); }
+    .cart-btn {
+      position: relative; cursor: pointer;
+      background: none; border: none; padding: 4px 8px;
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 500; color: var(--charcoal);
+      transition: color 0.2s ease;
+    }
+    .cart-btn:hover { color: var(--terracotta); }
+    .cart-count {
+      background: var(--terracotta); color: #fff;
+      font-size: 10px; font-weight: 700;
+      min-width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .cart-count.bump { transform: scale(1.4); }
+
+    /* ── SHOP HERO ── */
+    .shop-hero {
+      background: var(--green);
+      padding: 56px 40px 48px;
+      position: relative; overflow: hidden;
+    }
+    .shop-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 85% 50%, rgba(138,154,127,0.18) 0%, transparent 65%);
+    }
+    .shop-hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+    .shop-hero h1 {
+      font-size: clamp(28px, 3.5vw, 44px); font-weight: 700;
+      color: #fff; letter-spacing: -0.02em;
+    }
+    .shop-hero p { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,0.7); }
+    .breadcrumb { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .breadcrumb a { font-size: 12px; color: rgba(255,255,255,0.55); text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase; }
+    .breadcrumb a:hover { color: rgba(255,255,255,0.85); }
+    .breadcrumb span { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    /* ── CATEGORY TABS ── */
+    .category-bar {
+      background: #fff;
+      border-bottom: 1px solid #e5e0d8;
+      position: sticky; top: 72px; z-index: 50;
+    }
+    .category-bar-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; gap: 0; overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .category-bar-inner::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex-shrink: 0;
+      padding: 16px 24px;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #888; border: none; background: none; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .cat-tab:hover { color: var(--charcoal); }
+    .cat-tab.active { color: var(--green); border-bottom-color: var(--terracotta); font-weight: 600; }
+
+    /* ── SHOP LAYOUT ── */
+    .shop-body { max-width: 1100px; margin: 0 auto; padding: 40px 40px 80px; }
+
+    /* ── CATEGORY SECTION ── */
+    .cat-section { display: none; }
+    .cat-section.visible { display: block; }
+    .cat-section h2 {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .cat-section h3 {
+      font-size: clamp(20px, 2vw, 26px); font-weight: 700;
+      color: var(--green); margin-bottom: 28px;
+      letter-spacing: -0.01em;
+    }
+    .sub-section { margin-bottom: 56px; }
+    .sub-section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--terracotta);
+      margin-bottom: 20px; padding-bottom: 10px;
+      border-bottom: 1px solid #e5e0d8;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── PRODUCT CARD ── */
+    .product-card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #e8e3db;
+      box-shadow: 0 1px 4px rgba(26,60,47,0.05), 0 4px 12px rgba(26,60,47,0.04);
+      display: flex; flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 16px rgba(26,60,47,0.1), 0 12px 32px rgba(26,60,47,0.07);
+    }
+    .product-card-img {
+      position: relative; overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .product-card-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.05); }
+    .product-card-img .badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--terracotta); color: #fff;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 2px;
+    }
+    .product-card-body {
+      padding: 16px 16px 20px;
+      display: flex; flex-direction: column; flex: 1;
+    }
+    .product-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 700;
+      color: #000; line-height: 1.35;
+      text-transform: uppercase; letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+    .product-desc {
+      font-size: 12px; color: #888; line-height: 1.5;
+      margin-bottom: 12px; flex: 1;
+    }
+    .product-price-row {
+      display: flex; align-items: baseline; gap: 6px;
+      margin-bottom: 4px;
+    }
+    .product-price {
+      font-size: 18px; font-weight: 700;
+      color: var(--terracotta);
+    }
+    .product-unit {
+      font-size: 12px; color: #aaa; font-weight: 400;
+    }
+    .product-contains {
+      font-size: 11px; color: #bbb;
+      margin-bottom: 14px;
+    }
+    .add-to-cart {
+      width: 100%;
+      background: var(--charcoal); color: #fff;
+      border: none; border-radius: 3px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .add-to-cart:hover { background: #111; }
+    .add-to-cart:active { transform: scale(0.97); }
+    .add-to-cart:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+    .add-to-cart.added {
+      background: var(--green);
+    }
+
+    /* ── CART DRAWER ── */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+      z-index: 200; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-drawer {
+      position: fixed; right: 0; top: 0; bottom: 0;
+      width: 380px; background: #fff;
+      z-index: 201; transform: translateX(100%);
+      transition: transform 0.3s ease;
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-header {
+      padding: 24px 24px 20px;
+      border-bottom: 1px solid #e5e0d8;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cart-header h3 { font-size: 18px; font-weight: 700; color: var(--green); }
+    .cart-close {
+      background: none; border: none; cursor: pointer;
+      font-size: 20px; color: #888; padding: 4px;
+      transition: color 0.2s ease;
+    }
+    .cart-close:hover { color: var(--charcoal); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 20px 24px; }
+    .cart-empty { text-align: center; padding: 60px 0; color: #aaa; font-size: 14px; }
+    .cart-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid #f0ece5;
+    }
+    .cart-item-img {
+      width: 56px; height: 56px; border-radius: 3px;
+      object-fit: cover; flex-shrink: 0;
+      background: var(--cream);
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 13px; font-weight: 700; color: var(--charcoal); line-height: 1.3; }
+    .cart-item-price { font-size: 12px; color: var(--terracotta); margin-top: 3px; font-weight: 600; }
+    .cart-item-qty {
+      display: flex; align-items: center; gap: 8px; margin-top: 8px;
+    }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid #ddd; background: none; cursor: pointer;
+      font-size: 14px; display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .qty-btn:hover { border-color: var(--terracotta); background: var(--cream); }
+    .qty-val { font-size: 13px; font-weight: 600; min-width: 20px; text-align: center; }
+    .cart-item-remove {
+      background: none; border: none; cursor: pointer;
+      color: #ccc; font-size: 16px; padding: 4px;
+      transition: color 0.15s ease;
+    }
+    .cart-item-remove:hover { color: #e44; }
+    .cart-footer {
+      padding: 20px 24px 28px;
+      border-top: 1px solid #e5e0d8;
+    }
+    .cart-subtotal {
+      display: flex; justify-content: space-between;
+      font-size: 15px; font-weight: 700; margin-bottom: 16px;
+      color: var(--green);
+    }
+    .checkout-btn {
+      width: 100%; background: var(--green); color: #fff;
+      border: none; border-radius: 3px; padding: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(26,60,47,0.3);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .checkout-btn:hover { background: var(--green-mid); }
+    .checkout-btn:active { transform: scale(0.98); }
+
+    /* ── COW DIAGRAM ── */
+    .cow-diagram-wrap {
+      margin-bottom: 52px;
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 24px 28px 20px;
+      border: 1px solid #e0dbd2;
+    }
+    .diagram-hint {
+      text-align: center;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 14px;
+    }
+    .cow-stage { position: relative; max-width: 820px; margin: 0 auto; }
+    #cowSvg { width: 100%; height: auto; display: block; }
+    .cow-fill { fill: #EDE8DF; }
+    .cow-outline { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .cut {
+      fill: rgba(26,60,47,0.07);
+      stroke: var(--green); stroke-width: 0.8; stroke-dasharray: 5 3;
+      cursor: pointer;
+      transition: fill 0.18s ease, stroke 0.18s ease;
+    }
+    .cut:hover { fill: rgba(196,122,94,0.38); stroke: var(--terracotta); stroke-width: 1.5; stroke-dasharray: none; }
+    .cut-lbl {
+      font-family: 'Inter', sans-serif; font-size: 8.5px; font-weight: 800;
+      fill: #1A3C2F; text-anchor: middle; letter-spacing: 0.4px;
+      text-transform: uppercase; pointer-events: none; user-select: none;
+    }
+    .cow-leg { fill: #EDE8DF; stroke: #C8C0B4; stroke-width: 1; }
+    .cow-body-stroke { fill: none; stroke: #1A3C2F; stroke-width: 1.8; opacity: 0.25; }
+    .cow-eye { fill: #1A3C2F; }
+    .cow-nostril { fill: #C8C0B4; }
+    .cow-tip {
+      position: absolute; background: var(--green); color: #fff;
+      border-radius: 6px; padding: 10px 14px;
+      pointer-events: none; opacity: 0; z-index: 20;
+      min-width: 170px; box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+      transform: translate(-50%, calc(-100% - 10px));
+      transition: opacity 0.12s ease;
+    }
+    .cow-tip.show { opacity: 1; }
+    .cow-tip::after {
+      content: 'Click to view ↓'; display: block;
+      font-size: 9px; color: rgba(255,255,255,0.45);
+      border-top: 1px solid rgba(255,255,255,0.15);
+      margin-top: 6px; padding-top: 5px; letter-spacing: 0.05em;
+    }
+    .tip-cut { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 4px; }
+    .tip-product { font-size: 13px; font-weight: 600; }
+    .tip-price { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+    .product-card.flash {
+      box-shadow: 0 0 0 3px var(--terracotta), 0 8px 32px rgba(196,122,94,0.3) !important;
+      transform: translateY(-4px) !important;
+    }
+
+    /* ── QTY STEPPER ── */
+    .qty-stepper {
+      display: flex; align-items: center;
+      border: 1.5px solid #e0dbd2; border-radius: 3px;
+      overflow: hidden; margin-bottom: 10px; width: fit-content;
+    }
+    .qty-stepper button {
+      width: 32px; height: 32px; border: none; background: #faf7f3;
+      font-size: 16px; font-weight: 500; color: var(--charcoal);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s ease; user-select: none;
+    }
+    .qty-stepper button:hover { background: var(--cream); color: var(--terracotta); }
+    .qty-stepper input {
+      width: 40px; height: 32px; border: none;
+      border-left: 1.5px solid #e0dbd2; border-right: 1.5px solid #e0dbd2;
+      text-align: center; font-size: 14px; font-weight: 600;
+      font-family: 'Inter', sans-serif; color: var(--charcoal); background: #fff; outline: none;
+      -moz-appearance: textfield;
+    }
+    .qty-stepper input::-webkit-inner-spin-button,
+    .qty-stepper input::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .site-header { padding: 0 20px; }
+      .shop-hero { padding: 40px 20px; }
+      .shop-body { padding: 28px 20px 60px; }
+      .cart-drawer { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header class="site-header">
+    <div class="logo">
+      <a href="/"><img src="/brand_assets/dv-logo.jpg" alt="Danthonia Vital" /></a>
+    </div>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="/">Our Farm</a></li>
+        <li><a href="/shop.html" style="color:var(--green); font-weight:600;">Farm Shop</a></li>
+        <li><a href="/">News</a></li>
+        <li><a href="/">Contact</a></li>
+        <li>
+          <button class="cart-btn" onclick="openCart()" aria-label="View cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+            Cart
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ══ SHOP HERO ══ -->
+  <section class="shop-hero">
+    <div class="shop-hero-inner">
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/shop.html">Farm Shop</a>
+      </div>
+      <h1>Farm Shop</h1>
+      <p>Pasture-raised, naturally grown, and delivered fresh from our farm to your table.</p>
+    </div>
+  </section>
+
+  <!-- ══ CATEGORY TABS ══ -->
+  <div class="category-bar">
+    <div class="category-bar-inner">
+      <button class="cat-tab active" onclick="showCategory('beef', this)">🥩 Beef</button>
+      <button class="cat-tab" onclick="showCategory('honey', this)">🍯 Honey</button>
+      <button class="cat-tab" onclick="showCategory('olive-oil', this)">🫒 Olive Oil</button>
+      <button class="cat-tab" onclick="showCategory('eggs', this)">🥚 Eggs</button>
+      <button class="cat-tab" onclick="showCategory('vegetables', this)">🥦 Vegetables</button>
+    </div>
+  </div>
+
+  <!-- ══ SHOP BODY ══ -->
+  <main class="shop-body">
+
+    <!-- ── BEEF ── -->
+    <section id="beef" class="cat-section visible">
+      <h2>Farm Shop</h2>
+      <h3>Beef</h3>
+
+      <!-- ═══ INTERACTIVE COW DIAGRAM ═══ -->
+      <div class="cow-diagram-wrap">
+        <div class="diagram-hint">Hover a cut · Click to jump to product</div>
+        <div class="cow-stage">
+          <!-- Tooltip -->
+          <div class="cow-tip" id="cowTip">
+            <div class="tip-cut" id="tipCut"></div>
+            <div class="tip-product" id="tipProduct"></div>
+            <div class="tip-price" id="tipPrice"></div>
+          </div>
+
+          <!--
+            Cow faces LEFT. Single unified path = head+neck+body connected.
+            ViewBox 900×430. Cut zones clipped to that unified silhouette.
+          -->
+          <svg id="cowSvg" viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive beef cuts diagram">
+            <defs>
+              <clipPath id="bodyClip">
+                <!-- Full body outline used to clip interior cut zones -->
+                <path d="
+                  M 204,148
+                  C 200,134 195,120 196,106
+                  C 197,94  208,84  222,82
+                  C 258,76  330,72  410,72
+                  C 480,72  545,74  590,74
+                  C 628,74  660,76  684,84
+                  C 710,94  730,112 740,138
+                  C 752,168 750,202 738,232
+                  C 726,260 706,280 680,294
+                  L 680,320 L 648,320 L 648,296
+                  C 620,308 590,318 556,322
+                  C 520,327 482,328 450,326
+                  C 416,324 380,316 352,304
+                  L 284,304 L 284,320 L 252,320 L 252,304
+                  C 232,292 216,272 206,250
+                  C 196,228 194,204 198,182
+                  C 200,168 202,156 204,148 Z
+                "/>
+              </clipPath>
+            </defs>
+
+            <!-- ══ LEGS (behind body) ══ -->
+            <!-- Front near leg -->
+            <path class="cow-leg" d="M 254,304 Q 250,350 248,388 Q 248,396 258,398 Q 270,400 276,396 Q 280,392 278,386 Q 275,348 276,304 Z"/>
+            <!-- Front far leg -->
+            <path class="cow-leg" d="M 276,304 Q 280,350 282,388 Q 283,396 294,398 Q 305,400 308,394 Q 310,388 307,386 Q 302,348 300,304 Z"/>
+            <!-- Rear near leg -->
+            <path class="cow-leg" d="M 648,320 Q 644,362 642,390 Q 641,398 652,400 Q 664,402 668,396 Q 672,390 670,384 Q 667,354 668,320 Z"/>
+            <!-- Rear far leg -->
+            <path class="cow-leg" d="M 668,320 Q 672,362 674,390 Q 675,398 686,400 Q 698,402 702,396 Q 706,390 702,384 Q 698,354 696,320 Z"/>
+
+            <!-- ══ HEAD ══ -->
+            <!-- Unified silhouette: body + neck + head as one connected path -->
+            <path class="cow-fill" d="
+              M 740,138
+              C 730,112 710,94 684,84
+              C 660,76 628,74 590,74
+              C 545,74 480,72 410,72
+              C 330,72 258,76 222,82
+              C 208,84 197,94 196,106
+              C 192,100 182,92 168,88
+              C 148,84 126,82 108,90
+              C 86,100 68,118 58,142
+              C 50,164 52,188 64,206
+              C 74,218 96,226 120,226
+              C 146,222 164,206 172,180
+              C 178,156 174,128 170,116
+              C 180,108 196,108 208,122
+              C 214,144 214,168 208,194
+              C 200,224 206,250 218,270
+              C 228,286 244,298 252,304
+              L 252,320 L 284,320 L 284,304
+              C 380,316 416,324 450,326
+              C 482,328 520,327 556,322
+              C 590,318 620,308 648,296
+              L 648,320 L 680,320 L 680,294
+              C 706,280 726,260 738,232
+              C 750,202 752,168 740,138 Z
+            "/>
+            <!-- Muzzle (separate element so it protrudes left of the face) -->
+            <path class="cow-fill" d="
+              M 64,192
+              C 56,186 40,186 30,196
+              C 22,206 24,222 34,228
+              C 44,234 62,232 70,220
+              C 78,210 78,198 72,194 Z
+            "/>
+            <!-- Nostrils -->
+            <ellipse class="cow-nostril" cx="34" cy="208" rx="4" ry="3"/>
+            <ellipse class="cow-nostril" cx="48" cy="216" rx="4" ry="3"/>
+            <!-- Ear -->
+            <path class="cow-fill" stroke="#C8C0B4" stroke-width="1"
+              d="M 126,88 C 120,70 128,50 142,46 C 144,64 134,84 128,96 Z"/>
+            <!-- Horn -->
+            <path fill="#D4CEC6" stroke="#B8B0A8" stroke-width="1"
+              d="M 116,90 C 108,68 118,46 135,42 C 128,62 122,82 120,96 Z"/>
+            <!-- Eye -->
+            <circle class="cow-eye" cx="104" cy="160" r="6"/>
+            <circle fill="#fff" cx="102" cy="158" r="2.2"/>
+            <!-- Jaw line detail -->
+            <path fill="none" stroke="#C8C0B4" stroke-width="1" d="M 68,198 C 72,212 68,222 60,226"/>
+
+
+            <!-- ══ TAIL ══ -->
+            <path class="cow-fill" stroke="#C8C0B4" stroke-width="1"
+              d="M 736,138 C 768,116 780,82 774,56 C 788,78 782,114 756,148 Z"/>
+            <ellipse class="cow-fill" stroke="#C8C0B4" stroke-width="1"
+              cx="776" cy="52" rx="11" ry="15" transform="rotate(-25 776 52)"/>
+
+            <!-- ══ UDDER ══ -->
+            <ellipse class="cow-fill" stroke="#C8C0B4" stroke-width="1.2"
+              cx="452" cy="332" rx="42" ry="13"/>
+
+            <!-- ══ CUT ZONES clipped to body ══ -->
+            <g clip-path="url(#bodyClip)">
+
+              <!-- CHUCK (front shoulder, upper) -->
+              <g class="cut" data-cut="chuck" data-card="card-chuck"
+                 data-product="Chuck Tender / Casserole Steak" data-price="From $17.00/kg"
+                 onclick="scrollToCut('card-chuck')">
+                <path d="M 200,110 C 220,90 260,78 308,76 L 308,210 L 202,210 C 196,196 194,176 196,158 Z"/>
+                <text class="cut-lbl" x="252" y="148">CHUCK</text>
+              </g>
+
+              <!-- BLADE (front shoulder, lower) -->
+              <g class="cut" data-cut="blade" data-card="card-oyster"
+                 data-product="Oyster Blade Steaks" data-price="From $22.99/kg"
+                 onclick="scrollToCut('card-oyster')">
+                <path d="M 202,210 L 308,210 L 308,302 L 252,302 C 228,290 212,268 204,244 Z"/>
+                <text class="cut-lbl" x="254" y="258">BLADE</text>
+              </g>
+
+              <!-- BRISKET (lower chest) -->
+              <g class="cut" data-cut="brisket" data-card="card-brisket"
+                 data-product="Brisket (Packer Cut)" data-price="$17.99/kg"
+                 onclick="scrollToCut('card-brisket')">
+                <path d="M 252,302 L 308,302 L 360,302 L 360,322 C 334,326 304,324 278,318 L 252,318 Z"/>
+                <text class="cut-lbl" x="306" y="315">BRISKET</text>
+              </g>
+
+              <!-- RIBS / CUBE ROLL (upper mid) -->
+              <g class="cut" data-cut="cube-roll" data-card="card-ribeye"
+                 data-product="Scotch Fillet / Rib Eye" data-price="From $47.99/kg"
+                 onclick="scrollToCut('card-ribeye')">
+                <path d="M 308,76 L 468,76 L 468,196 L 308,196 Z"/>
+                <text class="cut-lbl" x="386" y="128">CUBE ROLL</text>
+                <text class="cut-lbl" x="386" y="141">/ RIBS</text>
+              </g>
+
+              <!-- SHORT RIBS (lower ribs) -->
+              <g class="cut" data-cut="short-ribs" data-card="card-chuck"
+                 data-product="Chuck Tender / Casserole Steak" data-price="From $17.00/kg"
+                 onclick="scrollToCut('card-chuck')">
+                <path d="M 308,196 L 468,196 L 468,302 L 360,302 L 308,302 Z"/>
+                <text class="cut-lbl" x="386" y="250">SHORT</text>
+                <text class="cut-lbl" x="386" y="262">RIBS</text>
+              </g>
+
+              <!-- STRIPLOIN (upper back mid) -->
+              <g class="cut" data-cut="striploin" data-card="card-porterhouse"
+                 data-product="Porterhouse / Sirloin" data-price="From $35.99/kg"
+                 onclick="scrollToCut('card-porterhouse')">
+                <path d="M 468,76 L 580,76 L 578,190 L 468,190 Z"/>
+                <text class="cut-lbl" x="522" y="126">STRIP-</text>
+                <text class="cut-lbl" x="522" y="138">LOIN</text>
+              </g>
+
+              <!-- TENDERLOIN (belly centre, inner) -->
+              <g class="cut" data-cut="tenderloin" data-card="card-tenderloin"
+                 data-product="Eye Fillet / Tenderloin" data-price="From $59.99/kg"
+                 onclick="scrollToCut('card-tenderloin')">
+                <path d="M 468,236 L 580,236 L 578,302 C 544,318 510,322 476,318 C 464,315 468,302 468,302 Z"/>
+                <text class="cut-lbl" x="522" y="272">TENDER-</text>
+                <text class="cut-lbl" x="522" y="284">LOIN</text>
+              </g>
+
+              <!-- HANGER / T-BONE (mid belly band) -->
+              <g class="cut" data-cut="t-bone" data-card="card-tbone"
+                 data-product="T-Bone Steak" data-price="$37.00/kg"
+                 onclick="scrollToCut('card-tbone')">
+                <path d="M 468,190 L 580,190 L 580,236 L 468,236 Z"/>
+                <text class="cut-lbl" x="522" y="217">T-BONE</text>
+              </g>
+
+              <!-- FLANK (lower belly rear) -->
+              <g class="cut" data-cut="flank" data-card="card-tritip"
+                 data-product="Beef Tri Tip" data-price="$22.99/kg"
+                 onclick="scrollToCut('card-tritip')">
+                <path d="M 578,236 L 634,236 L 634,302 C 612,314 594,320 578,320 Z"/>
+                <text class="cut-lbl" x="605" y="270">FLANK</text>
+              </g>
+
+              <!-- RUMP (upper rear) -->
+              <g class="cut" data-cut="rump" data-card="card-rump"
+                 data-product="Rump Steak / Rump Cap" data-price="From $24.99/kg"
+                 onclick="scrollToCut('card-rump')">
+                <path d="M 578,76 C 616,76 650,78 678,88 C 706,98 728,118 740,148 C 748,172 746,200 736,224 L 634,224 L 634,76 Z"/>
+                <text class="cut-lbl" x="685" y="158">RUMP</text>
+              </g>
+
+              <!-- TOPSIDE / SILVERSIDE (rear lower) -->
+              <g class="cut" data-cut="topside" data-card="card-topside"
+                 data-product="Diced Beef / Topside" data-price="From $14.99/kg"
+                 onclick="scrollToCut('card-topside')">
+                <path d="M 634,224 L 736,224 C 724,254 704,278 678,292 L 648,296 L 634,296 Z"/>
+                <text class="cut-lbl" x="683" y="260">TOP</text>
+                <text class="cut-lbl" x="683" y="272">SIDE</text>
+              </g>
+
+            </g><!-- /bodyClip -->
+
+            <!-- ══ CHEEK on head (unclipped) ══ -->
+            <g class="cut" data-cut="cheek" data-card="card-cheek"
+               data-product="Beef Cheeks" data-price="From $24.99/kg"
+               onclick="scrollToCut('card-cheek')">
+              <path d="M 68,140 C 82,122 106,112 126,114 C 148,116 164,134 164,158 C 164,182 148,202 126,208 C 104,214 82,202 72,182 C 64,166 62,152 68,140 Z"/>
+              <text class="cut-lbl" x="116" y="164">CHEEK</text>
+            </g>
+
+            <!-- ══ SHIN on legs (unclipped) ══ -->
+            <g class="cut" data-cut="shin" data-card="card-mince"
+               data-product="Beef Mince (Regular/Lean)" data-price="From $12.00/kg"
+               onclick="scrollToCut('card-mince')">
+              <path d="M 248,322 L 312,322 L 310,396 Q 280,402 248,396 Z"/>
+              <text class="cut-lbl" x="280" y="362">SHIN</text>
+            </g>
+
+            <!-- ══ BODY OUTLINE on top (crispness) ══ -->
+            <path class="cow-body-stroke" d="
+              M 740,138
+              C 730,112 710,94 684,84
+              C 660,76 628,74 590,74
+              C 545,74 480,72 410,72
+              C 330,72 258,76 222,82
+              C 208,84 197,94 196,106
+              C 192,100 182,92 168,88
+              C 148,84 126,82 108,90
+              C 86,100 68,118 58,142
+              C 50,164 52,188 64,206
+              C 74,218 96,226 120,226
+              C 146,222 164,206 172,180
+              C 178,156 174,128 170,116
+              C 180,108 196,108 208,122
+              C 214,144 214,168 208,194
+              C 200,224 206,250 218,270
+              C 228,286 244,298 252,304
+              L 252,320 L 284,320 L 284,304
+              C 380,316 416,324 450,326
+              C 482,328 520,327 556,322
+              C 590,318 620,308 648,296
+              L 648,320 L 680,320 L 680,294
+              C 706,280 726,260 738,232
+              C 750,202 752,168 740,138 Z
+            "/>
+            <!-- Muzzle outline -->
+            <path class="cow-body-stroke" d="
+              M 64,192
+              C 56,186 40,186 30,196
+              C 22,206 24,222 34,228
+              C 44,234 62,232 70,220
+              C 78,210 78,198 72,194 Z
+            "/>
+          </svg>
+        </div>
+      </div>
+      <!-- ═══ END DIAGRAM ═══ -->
+
+      <div class="sub-section">
+        <div class="sub-label">Premium Cuts</div>
+        <div class="product-grid">
+
+          <div class="product-card" id="card-tenderloin">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Eye Fillet" />
+              <span class="badge">Premium</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Eye Fillet / Tenderloin</div>
+              <div class="product-desc">The most tender cut on the animal. Perfect for pan-searing or roasting whole.</div>
+              <div class="product-price-row"><span class="product-price">$59.99</span><span class="product-unit">– $64.99 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Eye Fillet / Tenderloin',62.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-ribeye">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Scotch Fillet" />
+              <span class="badge">Premium</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Scotch Fillet / Rib Eye</div>
+              <div class="product-desc">Well-marbled and richly flavoured. Excellent grilled over high heat.</div>
+              <div class="product-price-row"><span class="product-price">$47.99</span><span class="product-unit">– $51.99 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Scotch Fillet / Rib Eye',49.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-tbone">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="T-Bone Steak" />
+              <span class="badge">Premium</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">T-Bone Steak</div>
+              <div class="product-desc">Two steaks in one — sirloin and tenderloin separated by the iconic T-shaped bone.</div>
+              <div class="product-price-row"><span class="product-price">$37.00</span><span class="product-unit">/ kg</span></div>
+              <div class="product-contains">Product unit: per kg (approx.)</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'T-Bone Steak',37.00,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-label">Mid-Range &amp; Popular BBQ Cuts</div>
+        <div class="product-grid">
+
+          <div class="product-card" id="card-porterhouse">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Porterhouse" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Porterhouse / Sirloin / NY Steak</div>
+              <div class="product-desc">A BBQ staple. Firm texture with a clean beefy flavour — great for the grill.</div>
+              <div class="product-price-row"><span class="product-price">$35.99</span><span class="product-unit">– $37.99 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Porterhouse / Sirloin',36.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-rump">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Rump Steak" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Rump Steak / Rump Cap</div>
+              <div class="product-desc">Full-flavoured and versatile. Best cooked medium-rare and rested well.</div>
+              <div class="product-price-row"><span class="product-price">$24.99</span><span class="product-unit">– $30.99 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Rump Steak / Rump Cap',27.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-oyster">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Oyster Blade" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Oyster Blade Steaks</div>
+              <div class="product-desc">Tender with a rich marbling line through the centre. Fantastic pan-fried.</div>
+              <div class="product-price-row"><span class="product-price">$22.99</span><span class="product-unit">– $24.99 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Oyster Blade Steaks',23.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-tritip">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Beef Tri Tip" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Beef Tri Tip</div>
+              <div class="product-desc">A California BBQ favourite. Lean, flavourful and perfect for reverse sear.</div>
+              <div class="product-price-row"><span class="product-price">$22.99</span><span class="product-unit">/ kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Beef Tri Tip',22.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-label">Budget &amp; Slow-Cooking Cuts</div>
+        <div class="product-grid">
+
+          <div class="product-card" id="card-cheek">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Beef Cheeks" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Beef Cheeks</div>
+              <div class="product-desc">Slow-braised to silky perfection. A restaurant-quality cut at an honest price.</div>
+              <div class="product-price-row"><span class="product-price">$24.99</span><span class="product-unit">– $30.99 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Beef Cheeks',27.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-chuck">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Chuck Tender" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Chuck Tender / Casserole Steak</div>
+              <div class="product-desc">The workhorse of the slow cooker. Breaks down beautifully over long, low heat.</div>
+              <div class="product-price-row"><span class="product-price">$17.00</span><span class="product-unit">– $20.99 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Chuck Tender / Casserole Steak',18.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-brisket">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Brisket" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Brisket (Packer Cut)</div>
+              <div class="product-desc">The king of low-and-slow BBQ. Smoke it for 12+ hours for melt-in-mouth results.</div>
+              <div class="product-price-row"><span class="product-price">$17.99</span><span class="product-unit">/ kg</span></div>
+              <div class="product-contains">Product unit: per kg (full packer)</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Brisket (Packer Cut)',17.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-topside">
+            <div class="product-card-img">
+              <img src="/beef.steak.webp" alt="Diced Beef" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Diced Beef / Topside</div>
+              <div class="product-desc">Ready for curries, stews and braises. Consistent sizing for even cooking.</div>
+              <div class="product-price-row"><span class="product-price">$14.99</span><span class="product-unit">– $16.50 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Diced Beef / Topside',15.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card" id="card-mince">
+            <div class="product-card-img">
+              <img src="/beef.ground.jpg" alt="Beef Mince" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Beef Mince (Regular / Lean)</div>
+              <div class="product-desc">Pasture-raised and freshly ground. Available in regular and lean options.</div>
+              <div class="product-price-row"><span class="product-price">$12.00</span><span class="product-unit">– $19.99 / kg</span></div>
+              <div class="product-contains">Product unit: per kg</div>
+              <div class="qty-stepper"><button onclick="stepQty(this,-1)">−</button><input type="number" value="1" min="1" max="99"/><button onclick="stepQty(this,1)">+</button></div>
+              <button class="add-to-cart" onclick="addToCart(this,'Beef Mince',14.99,'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HONEY ── -->
+    <section id="honey" class="cat-section">
+      <h2>Farm Shop</h2>
+      <h3>Raw Farm Honey</h3>
+      <div class="sub-section">
+        <div class="sub-section-label">All Sizes</div>
+        <div class="product-grid">
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/honey.jpg" alt="Honey 250g" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Raw Wildflower Honey</div>
+              <div class="product-desc">Unfiltered and unheated. Naturally set with a rich, complex flavour.</div>
+              <div class="product-price-row">
+                <span class="product-price">$8.50</span>
+                <span class="product-unit">/ jar</span>
+              </div>
+              <div class="product-contains">Product contains: 250g</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Raw Wildflower Honey 250g', 8.50, '250g jar')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/honey.jpg" alt="Honey 500g" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Raw Wildflower Honey</div>
+              <div class="product-desc">Our most popular size. Perfect for everyday use and gifts.</div>
+              <div class="product-price-row">
+                <span class="product-price">$15.50</span>
+                <span class="product-unit">/ jar</span>
+              </div>
+              <div class="product-contains">Product contains: 500g</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Raw Wildflower Honey 500g', 15.50, '500g jar')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/honey.jpg" alt="Honey 1kg" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Raw Wildflower Honey</div>
+              <div class="product-desc">Great value for households and bakers. Same quality, more of it.</div>
+              <div class="product-price-row">
+                <span class="product-price">$27.00</span>
+                <span class="product-unit">/ jar</span>
+              </div>
+              <div class="product-contains">Product contains: 1kg</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Raw Wildflower Honey 1kg', 27.00, '1kg jar')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/honey.jpg" alt="Honey 2kg" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Raw Wildflower Honey</div>
+              <div class="product-desc">Bulk jar for families, chefs, and dedicated honey lovers.</div>
+              <div class="product-price-row">
+                <span class="product-price">$49.00</span>
+                <span class="product-unit">/ jar</span>
+              </div>
+              <div class="product-contains">Product contains: 2kg</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Raw Wildflower Honey 2kg', 49.00, '2kg jar')">Add to Cart</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── OLIVE OIL ── -->
+    <section id="olive-oil" class="cat-section">
+      <h2>Farm Shop</h2>
+      <h3>Virgin Fresh-Pressed Olive Oil</h3>
+      <div class="sub-section">
+        <div class="sub-section-label">Cold-Pressed, Single Origin</div>
+        <div class="product-grid">
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/olive%20oil.jpg" alt="Olive Oil 250ml" />
+              <span class="badge">Fresh Press</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Virgin Olive Oil – Fresh Pressed</div>
+              <div class="product-desc">Peppery and grassy with a fresh finish. Bottled within weeks of pressing.</div>
+              <div class="product-price-row">
+                <span class="product-price">$12.00</span>
+                <span class="product-unit">/ bottle</span>
+              </div>
+              <div class="product-contains">Product contains: 250ml</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Virgin Olive Oil 250ml', 12.00, '250ml bottle')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/olive%20oil.jpg" alt="Olive Oil 500ml" />
+              <span class="badge">Fresh Press</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Virgin Olive Oil – Fresh Pressed</div>
+              <div class="product-desc">Best for daily drizzling, dressings, and bread dipping. Our most popular size.</div>
+              <div class="product-price-row">
+                <span class="product-price">$21.00</span>
+                <span class="product-unit">/ bottle</span>
+              </div>
+              <div class="product-contains">Product contains: 500ml</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Virgin Olive Oil 500ml', 21.00, '500ml bottle')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/olive%20oil.jpg" alt="Olive Oil 1L" />
+              <span class="badge">Fresh Press</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Virgin Olive Oil – Fresh Pressed</div>
+              <div class="product-desc">Value tin for the home cook who goes through olive oil fast. Store cool and dark.</div>
+              <div class="product-price-row">
+                <span class="product-price">$38.00</span>
+                <span class="product-unit">/ tin</span>
+              </div>
+              <div class="product-contains">Product contains: 1 litre</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Virgin Olive Oil 1L', 38.00, '1L tin')">Add to Cart</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EGGS ── -->
+    <section id="eggs" class="cat-section">
+      <h2>Farm Shop</h2>
+      <h3>Pasture-Raised Eggs</h3>
+      <div class="sub-section">
+        <div class="sub-section-label">Free-Range, Pasture-Raised</div>
+        <div class="product-grid">
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/eggs.jpg" alt="Half Dozen Eggs" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Pasture-Raised Eggs</div>
+              <div class="product-desc">Deep orange yolks from hens that roam freely on open pasture. Collected daily.</div>
+              <div class="product-price-row">
+                <span class="product-price">$5.50</span>
+                <span class="product-unit">/ half dozen</span>
+              </div>
+              <div class="product-contains">Product contains: 6 eggs</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Pasture-Raised Eggs (Half Dozen)', 5.50, 'half dozen')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="/eggs.jpg" alt="Dozen Eggs" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Pasture-Raised Eggs</div>
+              <div class="product-desc">The family size. Same quality hens, same vibrant yolks — more of them.</div>
+              <div class="product-price-row">
+                <span class="product-price">$10.00</span>
+                <span class="product-unit">/ dozen</span>
+              </div>
+              <div class="product-contains">Product contains: 12 eggs</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Pasture-Raised Eggs (Dozen)', 10.00, 'dozen')">Add to Cart</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VEGETABLES ── -->
+    <section id="vegetables" class="cat-section">
+      <h2>Farm Shop</h2>
+      <h3>Seasonal Vegetables</h3>
+      <div class="sub-section">
+        <div class="sub-section-label">Seasonal &amp; Freshly Harvested</div>
+        <div class="product-grid">
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/2d6a2a/F8F4ED?text=Heirloom+Tomatoes" alt="Heirloom Tomatoes" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Heirloom Tomatoes</div>
+              <div class="product-desc">Mixed varieties, sun-ripened on the vine. Incomparable flavour compared to store-bought.</div>
+              <div class="product-price-row">
+                <span class="product-price">$8.50</span>
+                <span class="product-unit">/ kg</span>
+              </div>
+              <div class="product-contains">Product unit: per kg</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Heirloom Tomatoes', 8.50, 'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/1A3C2F/F8F4ED?text=Zucchini" alt="Zucchini" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Zucchini / Courgette</div>
+              <div class="product-desc">Tender and mild, freshly picked. Great roasted, grilled, or spiralised.</div>
+              <div class="product-price-row">
+                <span class="product-price">$5.50</span>
+                <span class="product-unit">/ kg</span>
+              </div>
+              <div class="product-contains">Product unit: per kg</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Zucchini', 5.50, 'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/8A9A7F/fff?text=Mixed+Salad+Leaves" alt="Salad Leaves" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Mixed Salad Leaves</div>
+              <div class="product-desc">Baby spinach, rocket, mizuna, and butter lettuce. Picked same-day for freshness.</div>
+              <div class="product-price-row">
+                <span class="product-price">$6.00</span>
+                <span class="product-unit">/ 150g bag</span>
+              </div>
+              <div class="product-contains">Product contains: 150g</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Mixed Salad Leaves 150g', 6.00, '150g bag')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/5a3010/F8F4ED?text=Heritage+Carrots" alt="Heritage Carrots" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Heritage Carrots (Mixed)</div>
+              <div class="product-desc">Purple, yellow, and orange — sweet and earthy. Grown without synthetic inputs.</div>
+              <div class="product-price-row">
+                <span class="product-price">$4.50</span>
+                <span class="product-unit">/ bunch</span>
+              </div>
+              <div class="product-contains">Product contains: approx. 500g</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Heritage Carrots (Mixed)', 4.50, 'bunch')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/2a5a47/F8F4ED?text=Broccolini" alt="Broccolini" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Broccolini</div>
+              <div class="product-desc">Sweeter and more tender than broccoli. Steam, stir-fry, or roast with olive oil.</div>
+              <div class="product-price-row">
+                <span class="product-price">$4.00</span>
+                <span class="product-unit">/ bunch</span>
+              </div>
+              <div class="product-contains">Product contains: approx. 200g</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Broccolini', 4.00, 'bunch')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/6a4a10/F8F4ED?text=Butternut+Pumpkin" alt="Butternut Pumpkin" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Butternut Pumpkin</div>
+              <div class="product-desc">Naturally sweet flesh, ideal for soups, curries, and roasting. Grown on the farm.</div>
+              <div class="product-price-row">
+                <span class="product-price">$3.50</span>
+                <span class="product-unit">/ kg</span>
+              </div>
+              <div class="product-contains">Product unit: per kg (whole)</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Butternut Pumpkin', 3.50, 'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/C47A5E/fff?text=Red+Capsicum" alt="Red Capsicum" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Red Capsicum</div>
+              <div class="product-desc">Sweet and crisp with deep colour. Great raw, roasted, or stuffed.</div>
+              <div class="product-price-row">
+                <span class="product-price">$7.00</span>
+                <span class="product-unit">/ kg</span>
+              </div>
+              <div class="product-contains">Product unit: per kg</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Red Capsicum', 7.00, 'per kg')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/1a2a10/F8F4ED?text=Kale+%26+Silverbeet" alt="Kale and Silverbeet" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Kale &amp; Silverbeet Bundle</div>
+              <div class="product-desc">Nutrient-dense leafy greens harvested fresh. Ideal for sautéing, juicing, or soups.</div>
+              <div class="product-price-row">
+                <span class="product-price">$5.00</span>
+                <span class="product-unit">/ bundle</span>
+              </div>
+              <div class="product-contains">Product contains: mixed bundle ~400g</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Kale & Silverbeet Bundle', 5.00, 'bundle')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/8A9A7F/fff?text=Spring+Onions" alt="Spring Onions" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Spring Onions / Green Shallots</div>
+              <div class="product-desc">Mild, fresh flavour. A kitchen staple used across Asian and Western cuisines.</div>
+              <div class="product-price-row">
+                <span class="product-price">$2.50</span>
+                <span class="product-unit">/ bunch</span>
+              </div>
+              <div class="product-contains">Product contains: bunch of 8–10</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Spring Onions', 2.50, 'bunch')">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-card-img">
+              <img src="https://placehold.co/400x300/2a5a47/F8F4ED?text=Seasonal+Veg+Box" alt="Seasonal Veg Box" />
+              <span class="badge">Best Value</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-name">Seasonal Vegetable Box</div>
+              <div class="product-desc">We pick what's best this week — a curated mix of 6–8 varieties. No waste, pure flavour.</div>
+              <div class="product-price-row">
+                <span class="product-price">$35.00</span>
+                <span class="product-unit">/ box</span>
+              </div>
+              <div class="product-contains">Product contains: approx. 4–5kg mixed veg</div>
+              <button class="add-to-cart" onclick="addToCart(this, 'Seasonal Vegetable Box', 35.00, 'box')">Add to Cart</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ CART DRAWER ══ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">Your cart is empty.</div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <script>
+    // ── COW DIAGRAM ──
+    (function() {
+      const tip     = document.getElementById('cowTip');
+      const tipCut  = document.getElementById('tipCut');
+      const tipProd = document.getElementById('tipProduct');
+      const tipPric = document.getElementById('tipPrice');
+      const stage   = document.querySelector('.cow-stage');
+
+      document.querySelectorAll('.cut').forEach(cut => {
+        cut.addEventListener('mouseenter', function(e) {
+          tipCut.textContent  = this.dataset.cut.replace(/-/g,' ').toUpperCase();
+          tipProd.textContent = this.dataset.product;
+          tipPric.textContent = this.dataset.price;
+          tip.classList.add('show');
+          moveTip(e);
+        });
+        cut.addEventListener('mousemove', moveTip);
+        cut.addEventListener('mouseleave', () => tip.classList.remove('show'));
+      });
+
+      function moveTip(e) {
+        const rect = stage.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        tip.style.left = x + 'px';
+        tip.style.top  = y + 'px';
+      }
+    })();
+
+    function scrollToCut(cardId) {
+      // Flash highlight
+      document.querySelectorAll('.product-card').forEach(c => c.classList.remove('flash'));
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      card.classList.add('flash');
+      setTimeout(() => card.classList.remove('flash'), 1800);
+      // Smooth scroll with offset for sticky header + tabs
+      const offset = 145;
+      const top = card.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    // ── QTY STEPPER ──
+    function stepQty(btn, delta) {
+      const input = btn.parentNode.querySelector('input');
+      const val = parseInt(input.value) || 1;
+      input.value = Math.max(1, Math.min(99, val + delta));
+    }
+
+    // ── CATEGORY TABS ──
+    function showCategory(id, btn) {
+      document.querySelectorAll('.cat-section').forEach(s => s.classList.remove('visible'));
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('visible');
+      btn.classList.add('active');
+      window.scrollTo({ top: document.querySelector('.category-bar').offsetTop - 72, behavior: 'smooth' });
+    }
+
+    // ── CART STATE ──
+    let cart = [];
+
+    function addToCart(btn, name, price, unit) {
+      const body  = btn.closest('.product-card-body');
+      const input = body ? body.querySelector('.qty-stepper input') : null;
+      const qty   = Math.max(1, parseInt(input?.value) || 1);
+      if (input) input.value = 1;
+
+      const existing = cart.find(i => i.name === name);
+      if (existing) { existing.qty += qty; }
+      else { cart.push({ name, price, unit, qty }); }
+      renderCart();
+
+      // Button feedback
+      btn.textContent = qty > 1 ? `Added ✓ ×${qty}` : 'Added ✓';
+      btn.classList.add('added');
+      setTimeout(() => {
+        btn.textContent = 'Add to Cart';
+        btn.classList.remove('added');
+      }, 1500);
+
+      // Badge bump
+      const badge = document.getElementById('cartCount');
+      badge.classList.remove('bump');
+      void badge.offsetWidth;
+      badge.classList.add('bump');
+      setTimeout(() => badge.classList.remove('bump'), 300);
+    }
+
+    function removeFromCart(name) {
+      cart = cart.filter(i => i.name !== name);
+      renderCart();
+    }
+
+    function changeQty(name, delta) {
+      const item = cart.find(i => i.name === name);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.name !== name);
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartEmpty').style.display = cart.length ? 'none' : 'block';
+      document.getElementById('cartFooter').style.display = cart.length ? 'block' : 'none';
+      document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+
+      const container = document.getElementById('cartItems');
+      // Remove old item rows
+      container.querySelectorAll('.cart-item').forEach(el => el.remove());
+
+      cart.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">$${item.price.toFixed(2)} / ${item.unit}</div>
+            <div class="cart-item-qty">
+              <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g, "\\'")}', -1)">−</button>
+              <span class="qty-val">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.name.replace(/'/g, "\\'")}', 1)">+</button>
+            </div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart('${item.name.replace(/'/g, "\\'")}')">✕</button>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    function openCart() {
+      document.getElementById('cartOverlay').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  </script>
+
+</body>
+</html>

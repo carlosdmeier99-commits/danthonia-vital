@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Farm – Danthonia Vital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:      #1A3C2F;
+      --green-mid:  #2a5a47;
+      --terracotta: #C47A5E;
+      --terra-dark: #b3694d;
+      --cream:      #F8F4ED;
+      --charcoal:   #2C2C2C;
+      --sage:       #8A9A7F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #fff; color: var(--charcoal); -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,h4 { font-family: 'Arvo', serif; }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff; border-bottom: 1px solid #e5e0d8;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 72px;
+    }
+    .logo img { height: 48px; width: auto; }
+    .site-nav { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .site-nav a {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--charcoal); text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .site-nav a:hover { color: var(--terracotta); }
+    .site-nav a.active { color: var(--green); border-bottom: 2px solid var(--terracotta); padding-bottom: 2px; }
+    .nav-cta {
+      background: var(--green); color: #fff !important;
+      padding: 8px 20px; border-radius: 3px;
+      transition: background 0.2s ease, transform 0.15s ease !important;
+    }
+    .nav-cta:hover { background: var(--green-mid) !important; }
+    .nav-cta:active { transform: scale(0.97); }
+
+    /* ── HERO ── */
+    .page-hero {
+      position: relative; height: 480px; overflow: hidden;
+      background: var(--green);
+    }
+    .page-hero img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 55%;
+      opacity: 0.65;
+    }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(26,60,47,0.7) 0%, rgba(26,60,47,0.2) 60%, transparent 100%);
+    }
+    .page-hero-text {
+      position: absolute; bottom: 56px; left: 64px;
+    }
+    .page-hero-text .eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--terracotta); margin-bottom: 14px;
+    }
+    .page-hero-text h1 {
+      font-size: clamp(36px, 4.5vw, 60px); font-weight: 700;
+      letter-spacing: -0.025em; line-height: 1.05; color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .page-hero-text p {
+      margin-top: 16px; font-size: 16px; font-weight: 300;
+      color: rgba(255,255,255,0.8); line-height: 1.6; max-width: 540px;
+    }
+    .breadcrumb {
+      display: flex; gap: 8px; align-items: center;
+      margin-bottom: 16px;
+    }
+    .breadcrumb a {
+      font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .breadcrumb a:hover { color: rgba(255,255,255,0.85); }
+    .breadcrumb span { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    /* ── SECTION SCAFFOLDING ── */
+    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+    .section-wrap.narrow { max-width: 820px; }
+    .eyebrow-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--terracotta);
+      margin-bottom: 14px; display: block;
+    }
+    .section-title {
+      font-size: clamp(26px, 3vw, 40px); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--green);
+    }
+    .divider {
+      width: 48px; height: 3px; background: var(--terracotta);
+      margin: 20px 0 28px;
+    }
+    .body-text {
+      font-size: 15px; line-height: 1.8; color: #555;
+    }
+    .body-text + .body-text { margin-top: 18px; }
+
+    /* ── STORY SECTION ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .story-stat-row {
+      display: flex; gap: 40px; margin-top: 40px; flex-wrap: wrap;
+    }
+    .story-stat strong {
+      display: block; font-family: 'Arvo', serif;
+      font-size: 38px; font-weight: 700; color: var(--green);
+      letter-spacing: -0.03em; line-height: 1;
+    }
+    .story-stat span {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #888; margin-top: 4px;
+      display: block;
+    }
+    .story-image-stack {
+      position: relative; padding-top: 40px;
+    }
+    .story-image-stack img {
+      width: 100%; border-radius: 4px; display: block;
+      box-shadow: 0 16px 48px rgba(26,60,47,0.18);
+    }
+    .story-image-stack .img-accent {
+      position: absolute; top: 0; right: -24px;
+      width: 52%; border-radius: 4px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    .story-pull-quote {
+      margin-top: 36px; padding: 24px 28px;
+      border-left: 3px solid var(--terracotta);
+      background: var(--cream); border-radius: 0 4px 4px 0;
+    }
+    .story-pull-quote p {
+      font-family: 'Arvo', serif; font-style: italic;
+      font-size: 15px; line-height: 1.65; color: var(--green);
+    }
+    .story-pull-quote cite {
+      display: block; margin-top: 10px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--terracotta);
+      font-style: normal;
+    }
+
+    /* ── OVERVIEW VIDEO BAND ── */
+    .video-band {
+      background: var(--green); padding: 72px 40px;
+      position: relative; overflow: hidden;
+    }
+    .video-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 60%, rgba(138,154,127,0.18) 0%, transparent 65%);
+    }
+    .video-band-inner {
+      position: relative; max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    .video-band .eyebrow-label { color: var(--sage); }
+    .video-band .section-title { color: #fff; }
+    .video-band .body-text { color: rgba(255,255,255,0.72); }
+    .video-band .divider { background: var(--terracotta); }
+    .video-embed {
+      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .video-embed iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      border: none; border-radius: 6px;
+    }
+    .key-points { list-style: none; margin-top: 28px; }
+    .key-points li {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.55;
+    }
+    .key-points li:last-child { border-bottom: none; }
+    .key-points li .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--terracotta); flex-shrink: 0; margin-top: 7px;
+    }
+
+    /* ── PRACTICES GRID ── */
+    .practices-intro { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+    .practices-intro .divider { margin: 20px auto 28px; }
+    .practices-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 2px; background: #e5e0d8;
+    }
+    .practice-card {
+      background: #fff; padding: 48px 44px;
+      position: relative; overflow: hidden;
+    }
+    .practice-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 4px; background: var(--terracotta);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .practice-card:hover::before { transform: scaleX(1); }
+    .practice-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: var(--cream); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; font-size: 26px;
+    }
+    .practice-card h3 {
+      font-size: 20px; font-weight: 700; color: var(--green);
+      letter-spacing: -0.01em; margin-bottom: 14px;
+    }
+    .practice-card p {
+      font-size: 14px; line-height: 1.75; color: #666;
+    }
+    .practice-card .practice-stat {
+      margin-top: 24px; padding-top: 20px;
+      border-top: 1px solid #f0ebe3;
+    }
+    .practice-stat strong {
+      font-family: 'Arvo', serif; font-size: 28px; color: var(--terracotta);
+      letter-spacing: -0.02em; display: block;
+    }
+    .practice-stat span {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #aaa; margin-top: 3px; display: block;
+    }
+
+    /* ── REHYDRATION SECTION ── */
+    .rehydration-section {
+      background: var(--cream); padding: 80px 40px;
+      position: relative; overflow: hidden;
+    }
+    .rehydration-section::after {
+      content: ''; position: absolute; bottom: 0; right: 0;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(26,60,47,0.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .rehydration-inner {
+      position: relative; max-width: 1100px; margin: 0 auto;
+    }
+    .rehydration-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: start; margin-top: 48px;
+    }
+    .water-stat-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px;
+    }
+    .water-card {
+      background: #fff; border-radius: 6px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 12px rgba(26,60,47,0.07);
+    }
+    .water-card strong {
+      font-family: 'Arvo', serif; font-size: 26px;
+      color: var(--green); letter-spacing: -0.02em; display: block; line-height: 1;
+    }
+    .water-card span {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #999; margin-top: 6px; display: block; line-height: 1.4;
+    }
+    .rehydration-tools { margin-top: 36px; }
+    .tool-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 16px 0; border-bottom: 1px solid #e5e0d8;
+    }
+    .tool-item:last-child { border-bottom: none; }
+    .tool-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--green); display: flex; align-items: center;
+      justify-content: center; font-size: 18px; flex-shrink: 0; margin-top: 2px;
+    }
+    .tool-item h4 {
+      font-size: 14px; font-weight: 700; color: var(--green);
+      margin-bottom: 4px; letter-spacing: -0.01em;
+    }
+    .tool-item p {
+      font-size: 13px; line-height: 1.65; color: #666;
+    }
+
+    /* ── TREE PLANTING SECTION ── */
+    .trees-section { padding: 80px 40px; }
+    .trees-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+    .trees-inner .video-embed {
+      box-shadow: 0 16px 48px rgba(26,60,47,0.18);
+    }
+    .tree-benefits { margin-top: 28px; }
+    .tree-benefit {
+      display: flex; gap: 16px; padding: 14px 0;
+      border-bottom: 1px solid #f0ebe3;
+    }
+    .tree-benefit:last-child { border-bottom: none; }
+    .tree-benefit-icon {
+      width: 32px; height: 32px; border-radius: 6px;
+      background: var(--cream); display: flex; align-items: center;
+      justify-content: center; font-size: 16px; flex-shrink: 0; margin-top: 2px;
+    }
+    .tree-benefit h4 {
+      font-size: 13px; font-weight: 700; color: var(--charcoal); margin-bottom: 3px;
+    }
+    .tree-benefit p { font-size: 13px; line-height: 1.6; color: #777; }
+
+    /* ── CARBON SECTION ── */
+    .carbon-section {
+      background: var(--charcoal); padding: 80px 40px;
+      position: relative; overflow: hidden;
+    }
+    .carbon-section::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 5% 90%, rgba(26,60,47,0.55) 0%, transparent 55%),
+        radial-gradient(ellipse at 95% 10%, rgba(196,122,94,0.12) 0%, transparent 50%);
+    }
+    .carbon-inner {
+      position: relative; max-width: 1100px; margin: 0 auto;
+    }
+    .carbon-intro {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: start;
+    }
+    .carbon-section .eyebrow-label { color: var(--sage); }
+    .carbon-section .section-title { color: #fff; }
+    .carbon-section .body-text { color: rgba(255,255,255,0.68); }
+    .carbon-section .divider { background: var(--terracotta); }
+    .carbon-pillars {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 48px;
+    }
+    .carbon-pillar {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px; padding: 24px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .carbon-pillar:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(196,122,94,0.35);
+    }
+    .carbon-pillar .pillar-icon {
+      font-size: 22px; margin-bottom: 14px; display: block;
+    }
+    .carbon-pillar h4 {
+      font-size: 14px; font-weight: 700; color: #fff;
+      margin-bottom: 8px; letter-spacing: -0.01em;
+    }
+    .carbon-pillar p {
+      font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.55);
+    }
+    .carbon-quote {
+      margin-top: 48px; padding: 32px 36px;
+      border-left: 3px solid var(--terracotta);
+      background: rgba(255,255,255,0.04);
+      border-radius: 0 6px 6px 0;
+    }
+    .carbon-quote p {
+      font-family: 'Arvo', serif; font-style: italic;
+      font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.88);
+    }
+    .carbon-quote cite {
+      display: block; margin-top: 14px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--terracotta); font-style: normal;
+    }
+
+    /* ── BIODIVERSITY STATS BAND ── */
+    .stats-band {
+      background: var(--cream); padding: 64px 40px;
+      border-top: 1px solid #e5e0d8;
+    }
+    .stats-band-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 40px; text-align: center;
+    }
+    .stat-item strong {
+      font-family: 'Arvo', serif; font-size: 48px; font-weight: 700;
+      color: var(--green); letter-spacing: -0.04em; display: block; line-height: 1;
+    }
+    .stat-item em {
+      font-family: 'Arvo', serif; font-size: 28px; color: var(--terracotta);
+      font-style: normal;
+    }
+    .stat-item p {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #888; margin-top: 10px; line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.75);
+      padding: 72px 40px 40px; position: relative; overflow: hidden;
+    }
+    .site-footer::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 80%, rgba(26,60,47,0.4) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 20%, rgba(196,122,94,0.1) 0%, transparent 50%);
+    }
+    .footer-inner {
+      position: relative; max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 220px 1fr 1fr 1fr; gap: 48px;
+    }
+    .footer-logo img { height: 60px; width: auto; filter: brightness(0) invert(1); }
+    .footer-logo p { margin-top: 16px; font-size: 13px; line-height: 1.65; opacity: 0.65; }
+    .footer-col h4 {
+      font-family: 'Arvo', serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      font-size: 13px; color: rgba(255,255,255,0.65); text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-col address {
+      font-style: normal; font-size: 13px; line-height: 1.8; opacity: 0.7;
+    }
+    .footer-bottom {
+      position: relative; max-width: 1100px; margin: 48px auto 0;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between;
+      font-size: 12px; opacity: 0.5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .story-grid, .video-band-inner, .rehydration-grid, .trees-inner, .carbon-intro { grid-template-columns: 1fr; gap: 40px; }
+      .practices-grid { grid-template-columns: 1fr; }
+      .stats-band-inner { grid-template-columns: repeat(2, 1fr); }
+      .carbon-pillars { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .section-wrap { padding: 60px 24px; }
+      .page-hero-text { left: 24px; bottom: 36px; }
+    }
+    @media (max-width: 600px) {
+      .stats-band-inner { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .site-header { padding: 0 24px; }
+      .site-nav { gap: 16px; }
+      .page-hero { height: 360px; }
+      .water-stat-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header class="site-header">
+    <div class="logo">
+      <a href="/"><img src="/brand_assets/dv-logo.jpg" alt="Danthonia Vital" /></a>
+    </div>
+    <nav>
+      <ul class="site-nav">
+        <li><a href="/farm.html" class="active">Our Farm</a></li>
+        <li><a href="/shop.html">Farm Shop</a></li>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="/shop.html" class="nav-cta">Shop Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="page-hero">
+    <img src="https://placehold.co/1400x480/1A3C2F/8A9A7F?text=Danthonia+Farm+Landscape" alt="Danthonia farm landscape" />
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-text">
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>›</span>
+        <a href="/farm.html" style="color:rgba(255,255,255,0.85);">Our Farm</a>
+      </div>
+      <div class="eyebrow">22 Years in the Making</div>
+      <h1>Restoring the Land,<br />One Season at a Time</h1>
+      <p>2,300 hectares of New South Wales grazing land — regenerated through holistic grazing, water management, tree planting, and living soil.</p>
+    </div>
+  </section>
+
+  <!-- ══ STORY SECTION ══ -->
+  <div class="section-wrap">
+    <div class="story-grid">
+      <div>
+        <span class="eyebrow-label">Our Story</span>
+        <h2 class="section-title">From Degraded Pasture<br />to Regenerating Landscape</h2>
+        <div class="divider"></div>
+        <p class="body-text">
+          Danthonia Bruderhof community in New South Wales, Australia, is home to around 200 people managing roughly 2,300 hectares of mostly grazing land. When the property was purchased in 1999, it was significantly degraded — the product of over 150 years of conventional land management that had stripped topsoil, drained creeks, and silenced the landscape.
+        </p>
+        <p class="body-text" style="margin-top:18px;">
+          In the early years, the community followed conventional farming practices — herbicides, tillage, and monoculture cropping. But the land continued to decline. The creek would run dry. Birds and insects disappeared. The operation was financially unsustainable. In 2007, the creek dried completely, with dead fish in algae-filled pools.
+        </p>
+        <p class="body-text" style="margin-top:18px;">
+          About five years in, the community paused to ask a deeper question: <em>how do we manage this land responsibly for future generations — and how do we build genuine resilience against climate change?</em> The answers came slowly, but they came — from Allan Savory's work on holistic grazing, from Peter Andrews' Natural Sequence Farming, from soil scientists, ecologists, and from the land itself.
+        </p>
+        <div class="story-pull-quote">
+          <p>"Caring for this land is simply a reflection of our desire to be true to Christ — to pass it on in better condition than we received it."</p>
+          <cite>— Johannes Meier, Farm Manager, Danthonia Bruderhof</cite>
+        </div>
+        <div class="story-stat-row">
+          <div class="story-stat">
+            <strong>22</strong>
+            <span>Years farming</span>
+          </div>
+          <div class="story-stat">
+            <strong>2,300</strong>
+            <span>Hectares managed</span>
+          </div>
+          <div class="story-stat">
+            <strong>200</strong>
+            <span>Community members</span>
+          </div>
+        </div>
+      </div>
+      <div class="story-image-stack">
+        <img src="https://placehold.co/540x680/2a5a47/F8F4ED?text=Farm+Landscape" alt="Danthonia farm landscape" />
+        <img class="img-accent" src="https://placehold.co/280x200/8A9A7F/fff?text=Creek+Recovery" alt="Creek recovery" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OVERVIEW VIDEO BAND ══ -->
+  <section class="video-band">
+    <div class="video-band-inner">
+      <div>
+        <span class="eyebrow-label">Farm Overview</span>
+        <h2 class="section-title">See the Transformation</h2>
+        <div class="divider"></div>
+        <p class="body-text">
+          Farm manager Johannes Meier presents an overview of Danthonia's landscape regeneration journey — originally prepared for the Mennonite World Conference. In under 10 minutes, he covers the history of degradation, the tools that reversed it, and the philosophy behind regenerative land stewardship.
+        </p>
+        <ul class="key-points">
+          <li><span class="dot"></span>Managed grazing mimics natural predator-prey dynamics, restoring grassland ecology</li>
+          <li><span class="dot"></span>Water retention restored from hilltops to creek floodplains using Natural Sequence Farming</li>
+          <li><span class="dot"></span>Soil biology and plant diversity — never monocultures — rebuilt the landscape foundation</li>
+          <li><span class="dot"></span>150+ bird species now recorded, up from 100 at the start of monitoring</li>
+          <li><span class="dot"></span>These principles scale from a window box to thousands of hectares</li>
+        </ul>
+      </div>
+      <div class="video-embed">
+        <iframe
+          src="https://www.youtube.com/embed/3ipZHKJvqjY"
+          title="Danthonia Farm — Landscape Regeneration Overview"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OUR PRACTICES ══ -->
+  <div class="section-wrap">
+    <div class="practices-intro">
+      <span class="eyebrow-label">Regenerative Practices</span>
+      <h2 class="section-title">Four Tools That Restore a Landscape</h2>
+      <div class="divider"></div>
+      <p class="body-text">
+        Nature never needs an input list — it needs the right conditions. These four interlocking practices work together to rebuild the land from the ground up.
+      </p>
+    </div>
+  </div>
+
+  <div style="max-width:1100px; margin: 0 auto 80px; padding: 0 40px;">
+    <div class="practices-grid">
+
+      <!-- 1. Rotational Grazing -->
+      <div class="practice-card">
+        <div class="practice-icon">🐄</div>
+        <h3>High-Impact Rotational Grazing</h3>
+        <p>
+          Based on Allan Savory's holistic grazing research, we divide large paddocks into smaller cells grazed intensively for short periods — then rested for long recovery windows. This mimics natural herd dynamics where dense groups of animals moved across the land under predator pressure.
+        </p>
+        <p style="margin-top:14px; font-size:14px; line-height:1.75; color:#666;">
+          The hoof action breaks soil capping. Dung feeds soil microorganisms. Chewed grass tillers vigorously. After rest, diversity explodes — grasses, forbs, legumes, herbs — all competing and cooperating to build a multi-layered root system that locks in carbon and water.
+        </p>
+        <p style="margin-top:14px; font-size:14px; line-height:1.75; color:#666;">
+          We consider this our single most powerful tool for ecological transformation.
+        </p>
+        <div class="practice-stat">
+          <strong>Long rest periods</strong>
+          <span>Grass fully recovers before re-grazing — the key the conventional system always missed</span>
+        </div>
+      </div>
+
+      <!-- 2. Landscape Rehydration -->
+      <div class="practice-card">
+        <div class="practice-icon">💧</div>
+        <h3>Landscape Rehydration</h3>
+        <p>
+          Australia's 150 years of land mismanagement disrupted the ancient water functions that once kept the continent resilient through drought. Pioneered by Peter Andrews' Natural Sequence Farming, our rehydration work focuses on slowing water at every point in the landscape — from hilltop to creek bed.
+        </p>
+        <p style="margin-top:14px; font-size:14px; line-height:1.75; color:#666;">
+          We have built level contour banks across slopes to capture rainfall and let it absorb slowly into the soil. Leaky weirs and low-level dams on the creek back water up into the floodplain. We have removed cattle from riparian zones and planted trees along creek banks to stabilise and revegetate.
+        </p>
+        <p style="margin-top:14px; font-size:14px; line-height:1.75; color:#666;">
+          The results are measurable: water entering the top of the creek at 16 litres/minute now exits at 50 litres/minute — the landscape is actively retaining and releasing water slowly throughout the year.
+        </p>
+        <div class="practice-stat">
+          <strong>16 → 50 L/min</strong>
+          <span>Creek flow increase as the landscape learns to hold water again</span>
+        </div>
+      </div>
+
+      <!-- 3. Tree Planting -->
+      <div class="practice-card">
+        <div class="practice-icon">🌳</div>
+        <h3>Planting Trees</h3>
+        <p>
+          We have planted approximately 100,000 trees over two decades. Trees are not decoration — they are infrastructure. Their root systems penetrate deep into subsoil, drawing up minerals and depositing organic matter. Their canopies reduce wind speed and evaporation across the surrounding landscape.
+        </p>
+        <p style="margin-top:14px; font-size:14px; line-height:1.75; color:#666;">
+          Research shows forested land absorbs rainfall 60 times more effectively than bare pasture. Mature trees deposit around 7% of their total biomass into the soil each year through root exudates — directly feeding the microorganisms that build humus and long-term soil carbon.
+        </p>
+        <p style="margin-top:14px; font-size:14px; line-height:1.75; color:#666;">
+          Tree corridors also act as wildlife highways, linking fragmented habitat — one of the drivers of our bird species increase from 100 to 150+ recorded species.
+        </p>
+        <div class="practice-stat">
+          <strong>100,000+</strong>
+          <span>Trees planted across the property since 1999</span>
+        </div>
+      </div>
+
+      <!-- 4. Carbon Sequestration -->
+      <div class="practice-card">
+        <div class="practice-icon">🌱</div>
+        <h3>Carbon Sequestration</h3>
+        <p>
+          Carbon sequestration is the outcome of everything else done right. All three practices above contribute to it — but the foundation is biologically active soil. When diverse plants are photosynthesising vigorously, they pump carbohydrate-rich exudates through their roots, feeding fungi, bacteria, and micro-invertebrates that convert those sugars into stable humus.
+        </p>
+        <p style="margin-top:14px; font-size:14px; line-height:1.75; color:#666;">
+          We limit soil exposure — bare dirt means lost biology, lost carbon, lost water. We avoid tillage and harrowing except when genuinely necessary. We apply foliar biology (beneficial microorganisms, liquid composts) to accelerate the soil food web in areas that need a kickstart. We test for macro and micronutrients and supplement when deficiencies impede plant diversity.
+        </p>
+        <p style="margin-top:14px; font-size:14px; line-height:1.75; color:#666;">
+          Every 1% of soil carbon holds 140,000 litres of water per hectare. Before European settlement, Australian soils averaged 7–20% carbon. Today they average below 1%. Restoring this is the work of generations — and it begins with what we do today.
+        </p>
+        <div class="practice-stat">
+          <strong>140,000 L</strong>
+          <span>Water held per hectare for every 1% of soil carbon gained</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ REHYDRATION DEEP DIVE ══ -->
+  <section class="rehydration-section">
+    <div class="rehydration-inner">
+      <span class="eyebrow-label">Beating the Big Dry</span>
+      <h2 class="section-title">Drought Resilience Through<br />Ancient Water Principles</h2>
+      <div class="divider"></div>
+      <p class="body-text" style="max-width:680px;">
+        During the Millennium Drought (2000–2010), the region around Danthonia was devastated. Neighbouring farms faced starving livestock and bare, cracked ground. At Danthonia, a different story was unfolding — because the water had been put back into the landscape.
+      </p>
+
+      <div class="rehydration-grid">
+        <div>
+          <p class="body-text">
+            Pre-European settlement, Australia's landscapes held water in a complex web of interconnected systems — reed beds, wetlands, slow-moving braided creek channels, and deep spongy soils. 150 years of intensive agriculture — straight channels, drained swamps, bare paddocks — destroyed those systems, causing massive topsoil loss and soil carbon decline.
+          </p>
+          <p class="body-text" style="margin-top:18px;">
+            Our approach, inspired by Peter Andrews' Natural Sequence Farming, works to restore these ancient functions from the top of the landscape down. Contour banks on hillslopes slow runoff from heavy rainfall and let it infiltrate across the slope rather than race to the creek. Strategic tree plantings along these banks access the dispersed nutrients and improve soil biology. Reed beds and ponds at lower points recreate the water-storage systems that once existed naturally.
+          </p>
+          <p class="body-text" style="margin-top:18px;">
+            The result during drought: our pastures remained spongy underfoot and continued to produce green, growing grass while neighbours fed starving stock. Our well water levels stayed higher than in previous droughts despite minimal rainfall — because the water was in the landscape, not on its way to the ocean.
+          </p>
+
+          <div class="water-stat-cards">
+            <div class="water-card">
+              <strong>140k L</strong>
+              <span>Water stored per hectare per 1% soil carbon increase</span>
+            </div>
+            <div class="water-card">
+              <strong>7–20%</strong>
+              <span>Pre-settlement soil carbon levels in Australian landscapes</span>
+            </div>
+            <div class="water-card">
+              <strong>&lt;1%</strong>
+              <span>Current average soil carbon in Australia's degraded farmland</span>
+            </div>
+            <div class="water-card">
+              <strong>3× faster</strong>
+              <span>Creek flow improvement since riparian zone restoration began</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="rehydration-tools">
+            <div class="tool-item">
+              <div class="tool-icon">〰️</div>
+              <div>
+                <h4>Level Contour Banks</h4>
+                <p>Earthen banks built precisely on contour across hillslopes. They intercept rainfall and hold it, allowing slow lateral spread and infiltration. Strategic outlets let excess water move gently to the next bank down the slope.</p>
+              </div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🪵</div>
+              <div>
+                <h4>Leaky Weirs</h4>
+                <p>Low-level structures placed in creek channels that back water up into the surrounding floodplain. Water spreads, slows, and sinks into the soil — recharging groundwater and feeding the root zones of deep-rooted grasses and trees.</p>
+              </div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🏞️</div>
+              <div>
+                <h4>Dams & Pond Systems</h4>
+                <p>Strategic ponding at low points in the landscape recreates the reed bed and wetland systems that once existed naturally, providing water storage, nutrient filtration, and habitat for water-dependent species.</p>
+              </div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🌾</div>
+              <div>
+                <h4>Ground Cover Protection</h4>
+                <p>Bare soil is the enemy. Every patch of exposed earth loses moisture to evaporation, loses carbon to oxidation, and loses biology to UV. Our rotational grazing system always leaves sufficient ground cover — the living mulch that keeps the soil ecosystem intact.</p>
+              </div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🌿</div>
+              <div>
+                <h4>Riparian Revegetation</h4>
+                <p>Cattle removed from creek zones entirely. Over 20,000 trees and shrubs planted along watercourses. Stabilised banks, improved water quality, shading to reduce algae, and restored fish and frog habitat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TREE PLANTING VIDEO ══ -->
+  <section class="trees-section">
+    <div class="trees-inner">
+      <div>
+        <span class="eyebrow-label">Tree Planting</span>
+        <h2 class="section-title">100,000 Trees &amp;<br />Counting</h2>
+        <div class="divider"></div>
+        <p class="body-text">
+          Tree planting at Danthonia is not a symbolic gesture — it is ecological infrastructure. Over two decades, we have established over 100,000 trees and shrubs across the property, focusing on species native to the region that belong in this landscape and support its food webs.
+        </p>
+        <p class="body-text" style="margin-top:18px;">
+          Watch our team at work during one of our annual tree planting days — a community effort that brings together farm staff, residents, and volunteers to accelerate the recovery of native vegetation across the property.
+        </p>
+        <div class="tree-benefits">
+          <div class="tree-benefit">
+            <div class="tree-benefit-icon">💧</div>
+            <div>
+              <h4>60× More Rainfall Absorbed</h4>
+              <p>Forested land infiltrates rainfall 60 times more effectively than bare or compacted pasture — reducing runoff, erosion, and the risk of flooding.</p>
+            </div>
+          </div>
+          <div class="tree-benefit">
+            <div class="tree-benefit-icon">🍂</div>
+            <div>
+              <h4>7% Annual Biomass to Soil</h4>
+              <p>Mature trees deposit approximately 7% of their total biomass into the soil each year through root exudates and leaf litter, directly feeding soil biology.</p>
+            </div>
+          </div>
+          <div class="tree-benefit">
+            <div class="tree-benefit-icon">🐦</div>
+            <div>
+              <h4>15 New Flowering-Associated Bird Species</h4>
+              <p>Of the 50 new bird species recorded at Danthonia, 15 are directly associated with the increase in flowering trees and shrubs across the property.</p>
+            </div>
+          </div>
+          <div class="tree-benefit">
+            <div class="tree-benefit-icon">🌬️</div>
+            <div>
+              <h4>Wind Reduction & Lower Evaporation</h4>
+              <p>Tree corridors slow wind across paddocks, significantly reducing evapotranspiration from both soil and pasture — keeping more water in the system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="video-embed">
+        <iframe
+          src="https://www.youtube.com/embed/874wlhbb_Wk"
+          title="Danthonia Farm — Tree Planting"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CARBON SEQUESTRATION DEEP DIVE ══ -->
+  <section class="carbon-section">
+    <div class="carbon-inner">
+      <div class="carbon-intro">
+        <div>
+          <span class="eyebrow-label">Soil & Carbon</span>
+          <h2 class="section-title">Building Carbon<br />From the Ground Up</h2>
+          <div class="divider"></div>
+          <p class="body-text">
+            Carbon sequestration is the cumulative outcome of everything done right — but it begins and ends with soil biology. Healthy soil is not an inert growing medium. It is a living ecosystem of billions of organisms per teaspoon, constantly cycling nutrients, building structure, and converting atmospheric carbon into stable humus.
+          </p>
+          <p class="body-text" style="margin-top:18px;">
+            Industrial agriculture disrupted this cycle. Synthetic nitrogen fertilisers act like a short-term stimulant — they push plant growth but bypass the soil food web, leaving microorganisms starved. Glyphosate and other herbicides kill the fungal networks that connect plant roots. Tillage and harrowing expose soil biology to UV, cause rapid oxidation of soil carbon, and destroy the pore structure that holds water and air.
+          </p>
+          <p class="body-text" style="margin-top:18px;">
+            At Danthonia, we work to restore this cycle — not shortcut it.
+          </p>
+        </div>
+        <div>
+          <div class="carbon-quote">
+            <p>"Nature never operates in monocultures. When we look at a healthy landscape, we see diversity at every layer. Every herbicide application and every monoculture was putting our landscape on life support — with chemical fertilisers acting like short-term stimulants causing long-term damage."</p>
+            <cite>— Johannes Meier, Farm Manager</cite>
+          </div>
+          <p class="body-text" style="margin-top:32px;">
+            Diverse plant life is the engine of topsoil building. Root exudates — carbohydrates and nutrients pumped from roots — feed soil microorganisms that convert those sugars into stable humus. Observable results can be seen with as few as 12 plant species working together; the process accelerates dramatically with 40 or more. This is why our rotational grazing and rehydration systems always aim to increase plant diversity — not merely grass yield.
+          </p>
+        </div>
+      </div>
+
+      <div class="carbon-pillars">
+        <div class="carbon-pillar">
+          <span class="pillar-icon">🦠</span>
+          <h4>Biologically Active Soil</h4>
+          <p>We promote and protect the soil food web — bacteria, fungi, protozoa, nematodes, earthworms — through reduced disturbance, diverse plant cover, and targeted applications of liquid compost and biological inoculants.</p>
+        </div>
+        <div class="carbon-pillar">
+          <span class="pillar-icon">🔬</span>
+          <h4>Macro & Micronutrient Management</h4>
+          <p>Nutrient-deficient soils produce nutrient-deficient plants that cannot photosynthesise at full capacity. We test regularly and correct deficiencies — not with synthetic soluble fertilisers, but with slow-release minerals that work within the biology.</p>
+        </div>
+        <div class="carbon-pillar">
+          <span class="pillar-icon">🍃</span>
+          <h4>Foliar Biology Applications</h4>
+          <p>Spraying beneficial microorganisms, seaweed extracts, and liquid vermicompost directly onto foliage allows rapid uptake and inoculation of the leaf surface — accelerating nutrient cycling and building plant resilience from the outside in.</p>
+        </div>
+        <div class="carbon-pillar">
+          <span class="pillar-icon">🚫</span>
+          <h4>Minimal Soil Disturbance</h4>
+          <p>We avoid tillage and harrowing unless absolutely necessary. Every time soil is turned, carbon oxidises to CO₂, fungal networks are severed, and the soil structure that took years to build is destroyed. Cover and biology are our tillage alternatives.</p>
+        </div>
+        <div class="carbon-pillar">
+          <span class="pillar-icon">🌿</span>
+          <h4>Permanent Ground Cover</h4>
+          <p>Bare soil loses moisture, loses biology, and loses carbon. Our grazing system is designed to always leave adequate ground cover — never overgrazing, always resting long enough for full recovery before regrazing.</p>
+        </div>
+        <div class="carbon-pillar">
+          <span class="pillar-icon">🌾</span>
+          <h4>Plant Diversity as Carbon Driver</h4>
+          <p>We actively promote diverse multi-species plant communities across our pastures — not ryegrass monocultures. Different rooting depths, different exudate profiles, different canopy structures: this variety feeds a diverse soil ecosystem that builds carbon faster and more stably.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BIODIVERSITY STATS BAND ══ -->
+  <section class="stats-band">
+    <div class="stats-band-inner">
+      <div class="stat-item">
+        <strong>150<em>+</em></strong>
+        <p>Bird species recorded, up from 100 at start of monitoring</p>
+      </div>
+      <div class="stat-item">
+        <strong>100k<em>+</em></strong>
+        <p>Trees planted across the property since 1999</p>
+      </div>
+      <div class="stat-item">
+        <strong>11</strong>
+        <p>New wetland-associated bird species arrived with pond restoration</p>
+      </div>
+      <div class="stat-item">
+        <strong>3×</strong>
+        <p>Creek outflow increase — landscape actively retaining water</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="/brand_assets/dv-logo.jpg" alt="Danthonia Vital" />
+        <p>A farm rooted in natural practices, honest produce, and a deep respect for the land.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Farm Shop</h4>
+        <ul>
+          <li><a href="/shop.html">Beef &amp; Cuts</a></li>
+          <li><a href="/shop.html">Raw Farm Honey</a></li>
+          <li><a href="/shop.html">Virgin Olive Oil</a></li>
+          <li><a href="/shop.html">Pasture-Raised Eggs</a></li>
+          <li><a href="/shop.html">Seasonal Vegetables</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/farm.html">Our Farm</a></li>
+          <li><a href="/shop.html">Farm Shop</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Find Us</h4>
+        <address>
+          Danthonia Vital<br />
+          New South Wales, Australia<br /><br />
+          <a href="mailto:hello@danthoniavital.com.au" style="color:rgba(255,255,255,0.65);text-decoration:none;">hello@danthoniavital.com.au</a>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Danthonia Vital. All rights reserved.</span>
+      <span>Stewards of this land since 1999.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
